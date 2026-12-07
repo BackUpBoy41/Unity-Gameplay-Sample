@@ -12,7 +12,7 @@ public class PlayerJumpState : PlayerAbilityState
     public override void EnterState()
     {
         base.EnterState();
-        player.Movement.SetVelocityY(player.Data.JumpForce);
+        player.Movement.SetVelocityY(player.Data.JumpForce * player.Weight.JumpMultiplier);
         isAbilityFired = true;
     }
 

@@ -15,10 +15,11 @@ MonoBehaviour:
   moveXSpeed: 25
   jumpForce: 25
   GravMultiplier: 0.8
-  CurrentGrav: 0
+  CurrentGrav: 4.5
   defaultGrav: 0.8
   upGrav: 0.8
-  downGrav: 4.5
+  downGrav: 0.8
+  jumpCutOff: 4.5
   attackAnim: {fileID: 7400000, guid: eb642022ffdb5f34ea6eb9bd4f9a66b9, type: 2}
   attackSpeed: 4.5
   slashXOffset: 2.5

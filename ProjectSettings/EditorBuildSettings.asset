@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ZoneA.unity
     guid: d32c102bb0b27094a9233e3c7b54d2d7
+  - enabled: 1
+    path: Assets/Scenes/ZoneB.unity
+    guid: 6d4bf2b7629e73c468f3cf2d56ef6082
   m_configObjects: {}

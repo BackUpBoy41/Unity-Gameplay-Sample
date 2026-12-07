@@ -19,6 +19,7 @@ public class PlayerData : ScriptableObject
     [SerializeField] private float defaultGrav;
     [SerializeField] private float upGrav;
     [SerializeField] private float downGrav;
+    [SerializeField] private float jumpCutOff = 4.5f;
 
     [Header("attackStats")]
 
@@ -37,11 +38,15 @@ public class PlayerData : ScriptableObject
     public float DefaultGrav => defaultGrav;
     public float DownGrav => downGrav;
 
+    public float UpGrav => upGrav;
+    public float JumpCutOff => jumpCutOff;
+
     public AnimationClip AttackAnim => attackAnim;
     public float AttackSpeed => attackSpeed;
     public float SlashXOffset => slashXOffset;
     public float SlashYOffset => slashYOffset;
     public float SlashUpYOffset => slashUpYOffset;
+
 
 
 }

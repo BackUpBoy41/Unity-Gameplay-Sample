@@ -15,11 +15,15 @@ public class PlayerScript : MonoBehaviour
     public RadarComponent Radar { get; private set; }
     public CombatComponent Combat { get; private set; }
     public AnimComponent Anim { get; private set; }
-    
+    public WeightComponent Weight { get; private set; }
+    public LevitationComponent Levitation { get; private set; }
+
+
     [field: SerializeField] public GameEvent UseTool { get; private set; }
 
     private void Awake()
     {
+
         Movement = GetComponentInChildren<MovementComponent>();
         Movement.Init(this);
 
@@ -31,6 +35,9 @@ public class PlayerScript : MonoBehaviour
 
         Anim = gameObject.GetComponentInChildren<AnimComponent>();
         Anim.Init(this);
+
+        Weight = GetComponentInChildren<WeightComponent>();
+        Levitation = GetComponentInChildren<LevitationComponent>();
 
         FSM = new PlayerStateMachine();
         FSM.Init(this);

@@ -16,49 +16,88 @@ public class PlayerInAirState : PlayerState
         base.EnterState();
     }
 
-
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        player.Anim.Animator.SetFloat("VelocityY", player.Movement.RB.velocity.y);
 
-        player.Movement.SetVelocityX(player.Data.MoveXSpeed * player.Input.LMoveInput.x);
+        player.Levitation.UpdateLevitation();
 
-        if (player.Radar.OnGround && hasLandOff == false)
+        player.Anim.Animator.SetFloat(
+            "VelocityY", player.Movement.RB.velocity.y);
+
+        player.Movement.SetVelocityX(
+            player.Data.MoveXSpeed * Input.LMoveInput.x);
+        bool wasFacingRight = player.Anim.isFacingRight;
+
+        player.Anim.FlipXCheck(
+            Input.LMoveInput.x, player.transform);
+
+        if (wasFacingRight != player.Anim.isFacingRight &&
+            player.Levitation.IsLevitating)
         {
-            hasLandOff = true;
+            float boost = player.Levitation.TryTurnBoost();
+
+            if (boost > 0f)
+            {
+                player.Movement.SetVelocityY(
+                    player.Movement.RB.velocity.y + boost);
+            }
         }
-        if (hasLandOff && player.Radar.OnGround)
-        {          
+
+        if (player.Radar.OnGround &&
+            player.Movement.RB.velocity.y <= 0f)
+        {
             FSM.ChangeState(player.FSM.IdleState);
         }
-
-        player.Anim.FlipXCheck(Input.LMoveInput.x, player.transform);
-        
-
     }
-
     public override void PhysicsUpdate()
     {
         base.PhysicsUpdate();
 
-        if (Input.JumpInputPressed)
+        // Levitation
+        if (player.Levitation.IsLevitating)
         {
-            player.Data.CurrentGrav = player.Data.DefaultGrav;
-        }
-        if (!Input.JumpInputPressed && player.Data.CurrentGrav != player.Data.DownGrav)
-        {
-            player.Data.CurrentGrav = player.Data.DownGrav;
-        }
-        player.Movement.gravity.SetGravMultiplier(player.Data.CurrentGrav);
+            player.Movement.gravity.SetGravMultiplier(
+                player.Levitation.LevitationGravity);
 
+            player.Movement.gravity.SetGravity();
+            return;
+        }
+
+        // Normal jump and fall
+        if (!Input.JumpInputPressed)
+            player.Data.CurrentGrav = player.Data.JumpCutOff;
+
+        else if (player.Movement.RB.velocity.y > 0f)
+            player.Data.CurrentGrav = player.Data.UpGrav;
+
+        else
+            player.Data.CurrentGrav =
+                player.Data.DownGrav * player.Weight.GlideMultiplier;
+
+        player.Data.CurrentGrav *= player.Weight.GravityMultiplier;
+
+        player.Movement.gravity.SetGravMultiplier(player.Data.CurrentGrav);
         player.Movement.gravity.SetGravity();
 
-    }
+        // Fall speed limit
+        float fallLimit = Input.JumpInputPressed
+            ? player.Weight.GlideFallSpeed
+            : player.Weight.MaxFallSpeed;
 
+        Rigidbody2D rb = player.Movement.RB;
+
+        if (rb.velocity.y < -fallLimit)
+        {
+            rb.velocity = new Vector2(rb.velocity.x, -fallLimit);
+        }
+    }
     public override void ExitState()
     {
+        
+        player.Levitation.StopLevitation();
         player.Movement.gravity.SetGravMultiplier(player.Data.DefaultGrav);
         base.ExitState();
+
     }
 }
