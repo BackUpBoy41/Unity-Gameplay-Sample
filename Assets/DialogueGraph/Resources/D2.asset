@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152a4090fbb8a11409ba0550d5e92a48, type: 3}
+  m_Name: D2
+  m_EditorClassIdentifier: 
+  NodeDatas:
+  - DialogueNodeTitle: 
+    GUID: 64ad1850-beb8-49a5-b975-372395d0a0a8
+    DialogueText: Dialogue Text
+    OutputPorts:
+    - Choice 1
+    - Choice 2
+    - Choice 3
+    - Choice 4
+    Position: {x: 208, y: 165}
+  - DialogueNodeTitle: 
+    GUID: 542686e8-d4e8-4f84-9507-8b07d18320ea
+    DialogueText: Dialogue Text
+    OutputPorts:
+    - Choice 1
+    Position: {x: 603, y: 53}
+  - DialogueNodeTitle: 
+    GUID: 3ecb3e99-3911-4943-9982-df8a5edc60e1
+    DialogueText: Dialogue Text
+    OutputPorts:
+    - Choice 1
+    Position: {x: 601, y: 239}
+  LinkDatas:
+  - BaseNodeGUID: 64ad1850-beb8-49a5-b975-372395d0a0a8
+    PortName: Choice 1
+    TargtetNodeGUID: 542686e8-d4e8-4f84-9507-8b07d18320ea
+  - BaseNodeGUID: 64ad1850-beb8-49a5-b975-372395d0a0a8
+    PortName: Choice 2
+    TargtetNodeGUID: 542686e8-d4e8-4f84-9507-8b07d18320ea
+  - BaseNodeGUID: 64ad1850-beb8-49a5-b975-372395d0a0a8
+    PortName: Choice 3
+    TargtetNodeGUID: 3ecb3e99-3911-4943-9982-df8a5edc60e1
+  - BaseNodeGUID: 64ad1850-beb8-49a5-b975-372395d0a0a8
+    PortName: Choice 4
+    TargtetNodeGUID: 3ecb3e99-3911-4943-9982-df8a5edc60e1

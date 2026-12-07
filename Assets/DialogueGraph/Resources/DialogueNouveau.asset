@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152a4090fbb8a11409ba0550d5e92a48, type: 3}
+  m_Name: DialogueNouveau
+  m_EditorClassIdentifier: 
+  NodeDatas:
+  - DialogueNodeTitle: Dialogue Node 1
+    GUID: b8bdce89-4930-4ef2-acce-e1c2cfdf7b26
+    DialogueText: "Ok j'esp\xE8re que \xE7a sera moins pire cette fois "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 69, y: 205}
+  - DialogueNodeTitle: Dialogue Node 2
+    GUID: 8f4652ad-7d4c-4174-91c9-9f156090bdb0
+    DialogueText: "Ce dialogue a vraiment int\xE9r\xEAt \xE0 \xEAtre bien"
+    OutputPorts:
+    - Choice 1
+    Position: {x: 400, y: 214}
+  - DialogueNodeTitle: Dialogue Node 3
+    GUID: d6b093c2-99c5-4790-aee1-b8724b05e382
+    DialogueText: C'est vraiment incroyable
+    OutputPorts:
+    - Choice 1
+    Position: {x: 711, y: 214}
+  - DialogueNodeTitle: END
+    GUID: fe77754d-7e83-4fc9-92ac-6f07db96915f
+    DialogueText: "Putain, j'aime trop ce syst\xE8me de Node"
+    OutputPorts:
+    - Choice 1
+    Position: {x: 923, y: 217}
+  LinkDatas:
+  - BaseNodeGUID: b8bdce89-4930-4ef2-acce-e1c2cfdf7b26
+    PortName: Choice 1
+    TargtetNodeGUID: 8f4652ad-7d4c-4174-91c9-9f156090bdb0
+  - BaseNodeGUID: 8f4652ad-7d4c-4174-91c9-9f156090bdb0
+    PortName: Choice 1
+    TargtetNodeGUID: d6b093c2-99c5-4790-aee1-b8724b05e382
+  - BaseNodeGUID: d6b093c2-99c5-4790-aee1-b8724b05e382
+    PortName: Choice 1
+    TargtetNodeGUID: fe77754d-7e83-4fc9-92ac-6f07db96915f

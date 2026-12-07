@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152a4090fbb8a11409ba0550d5e92a48, type: 3}
+  m_Name: RSDialogue
+  m_EditorClassIdentifier: 
+  NodeDatas:
+  - DialogueNodeTitle: Dialogue Node 1
+    GUID: 4b5def46-4f51-41c5-af5f-fe2c9dda1544
+    DialogueText: 'Alors on s''ennuie ?? '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 24, y: 174}
+  - DialogueNodeTitle: Dialogue Node 3
+    GUID: ee3d0ba0-6c21-4a1b-a21d-6548ed468f8e
+    DialogueText: "Faut te r\xE9veiller mon vieux"
+    OutputPorts:
+    - Choice 1
+    Position: {x: 539, y: 187}
+  - DialogueNodeTitle: Dialogue Node 2
+    GUID: cd5c07c2-d842-4d22-9347-59832cb3ceb9
+    DialogueText: "On fait mumuse avec son syst\xE8me de dialogue ? "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 243, y: 173}
+  - DialogueNodeTitle: Dialogue Node 4
+    GUID: e06a4852-058e-4916-b79d-0e3e25548985
+    DialogueText: "t'as bient\xF4t trente ans"
+    OutputPorts:
+    - Choice 1
+    Position: {x: 756, y: 184}
+  - DialogueNodeTitle: Dialogue Node 5
+    GUID: ab13b959-e614-488b-ac65-99d30d729cfa
+    DialogueText: Allez On se remet au taff
+    OutputPorts:
+    - Choice 1
+    Position: {x: 961, y: 187}
+  LinkDatas:
+  - BaseNodeGUID: 4b5def46-4f51-41c5-af5f-fe2c9dda1544
+    PortName: Choice 1
+    TargtetNodeGUID: cd5c07c2-d842-4d22-9347-59832cb3ceb9
+  - BaseNodeGUID: cd5c07c2-d842-4d22-9347-59832cb3ceb9
+    PortName: Choice 1
+    TargtetNodeGUID: ee3d0ba0-6c21-4a1b-a21d-6548ed468f8e
+  - BaseNodeGUID: ee3d0ba0-6c21-4a1b-a21d-6548ed468f8e
+    PortName: Choice 1
+    TargtetNodeGUID: e06a4852-058e-4916-b79d-0e3e25548985
+  - BaseNodeGUID: e06a4852-058e-4916-b79d-0e3e25548985
+    PortName: Choice 1
+    TargtetNodeGUID: ab13b959-e614-488b-ac65-99d30d729cfa
