@@ -13,6 +13,12 @@ MonoBehaviour:
   m_Name: Squirell Greetings
   m_EditorClassIdentifier: 
   NodeDatas:
+  - DialogueNodeTitle: Dialogue Node 1
+    GUID: 945010f2-4adf-4142-914e-015264d3f681
+    DialogueText: Hello Mr Squirell ! How are you today ?
+    OutputPorts:
+    - Choice 1
+    Position: {x: 234, y: 229}
   - DialogueNodeTitle: Dialogue Node 2
     GUID: f33037a0-b8b0-4ef8-93cf-d29936a12b63
     DialogueText: 'I suppose you are hungry. '
@@ -25,12 +31,6 @@ MonoBehaviour:
     OutputPorts:
     - Choice 1
     Position: {x: 830, y: 229}
-  - DialogueNodeTitle: Dialogue Node 1
-    GUID: 945010f2-4adf-4142-914e-015264d3f681
-    DialogueText: Hello Mr Squirell ! How are you today ?
-    OutputPorts:
-    - Choice 1
-    Position: {x: 234, y: 229}
   LinkDatas:
   - BaseNodeGUID: 945010f2-4adf-4142-914e-015264d3f681
     PortName: Choice 1
