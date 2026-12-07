@@ -17,7 +17,7 @@ public class PlayerScript : MonoBehaviour
     public AnimComponent Anim { get; private set; }
     public WeightComponent Weight { get; private set; }
     public LevitationComponent Levitation { get; private set; }
-
+    public WindComponent Wind { get; private set; }
 
     [field: SerializeField] public GameEvent UseTool { get; private set; }
 
@@ -38,6 +38,7 @@ public class PlayerScript : MonoBehaviour
 
         Weight = GetComponentInChildren<WeightComponent>();
         Levitation = GetComponentInChildren<LevitationComponent>();
+        Wind = GetComponentInChildren<WindComponent>();
 
         FSM = new PlayerStateMachine();
         FSM.Init(this);

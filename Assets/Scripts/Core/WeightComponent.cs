@@ -21,6 +21,13 @@ public class WeightComponent : MonoBehaviour
 
     public float GravityMultiplier =>
         1f + Heaviness * heavyGravityFactor;
+    [SerializeField] private float windResistanceFactor = 0.25f;
+    [SerializeField] private float windSensitivityFactor = 0.15f;
+
+    public float WindMultiplier =>
+        Mathf.Max(0f, 1f
+            + Lightness * windSensitivityFactor
+            - Heaviness * windResistanceFactor);
     public float TotalWeight
     {
         get

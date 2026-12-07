@@ -23,10 +23,13 @@ public class PlayerInAirState : PlayerState
         player.Levitation.UpdateLevitation();
 
         player.Anim.Animator.SetFloat(
-            "VelocityY", player.Movement.RB.velocity.y);
-
+            "VelocityY", player.Movement.RB.velocity.y); 
+        
         player.Movement.SetVelocityX(
-            player.Data.MoveXSpeed * Input.LMoveInput.x);
+    player.Wind.GetModifiedVelocity(
+        player.Data.MoveXSpeed * Input.LMoveInput.x,
+        player.Weight.WindMultiplier *
+        player.Wind.AirborneWindMultiplier));
         bool wasFacingRight = player.Anim.isFacingRight;
 
         player.Anim.FlipXCheck(

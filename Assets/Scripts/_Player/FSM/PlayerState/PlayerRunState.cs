@@ -29,8 +29,6 @@ public class PlayerRunState : PlayerGroundedState
     player.Levitation.TryStartLevitation(
         player.Weight.Lightness, true))
         {
-            Debug.Log("LEVITATION DECLENCHEE");
-
             player.Movement.gravity.SetGravMultiplier(
                 player.Levitation.LevitationGravity);
 

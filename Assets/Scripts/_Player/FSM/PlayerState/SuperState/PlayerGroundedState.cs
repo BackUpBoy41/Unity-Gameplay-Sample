@@ -17,9 +17,10 @@ public class PlayerGroundedState : PlayerState
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-
-        player.Movement.SetVelocityX(player.Data.MoveXSpeed * Input.LMoveInput.x);
-
+        player.Movement.SetVelocityX(
+        player.Wind.GetModifiedVelocity(
+        player.Data.MoveXSpeed * Input.LMoveInput.x,
+        player.Weight.WindMultiplier));
         player.Anim.FlipXCheck(Input.LMoveInput.x, player.transform);
 
         if (!player.Radar.OnGround)
