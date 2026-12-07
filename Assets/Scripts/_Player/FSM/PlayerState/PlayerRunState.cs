@@ -37,10 +37,6 @@ public class PlayerRunState : PlayerGroundedState
             player.Movement.gravity.SetGravity();
 
             player.Movement.SetVelocityY(player.Levitation.LiftSpeed);
-            Debug.Log($"LiftSpeed: {player.Levitation.LiftSpeed}");
-            Debug.Log($"Velocity: {player.Movement.RB.velocity}");
-            Debug.Log($"CanSetVelocity: {player.Movement.CanSetVelocity}");
-            Debug.Log($"GravityScale: {player.Movement.RB.gravityScale}");
 
             FSM.ChangeState(player.FSM.InAirState);
         }
