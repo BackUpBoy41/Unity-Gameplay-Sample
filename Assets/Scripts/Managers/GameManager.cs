@@ -1,71 +1,97 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
-    [field: SerializeField] public PlayerScript player { get; private set; }
+    [field: SerializeField]
+    public PlayerScript player { get; private set; }
 
-    [field: SerializeField] public GameManagerData Data { get; private set; }
+    [field: SerializeField]
+    public GameManagerData Data { get; private set; }
 
-    [field: SerializeField] public ScreenManager SM { get; private set; }
+    [field: SerializeField]
+    public ScreenManager SM { get; private set; }
 
-    [field: SerializeField] public PlayerInputHandler Input { get; private set; }
+    [field: SerializeField]
+    public PlayerInputHandler Input { get; private set; }
+
+    [SerializeField] private GameEvent OnDropItem;
+    [SerializeField] private float dropDistance = 2f;
 
     private void Update()
     {
         CheckForToggleInventoryInput();
         CheckForToggleToolInventoryInput();
         CheckForNavigateInInventory();
-
-       
+        CheckForDropInput();
     }
 
     private void CheckForNavigateInInventory()
     {
-        if (SM.QuickMenu[0].isScreenOpened)
+        if (SM.IsInventoryOpen)
         {
             if (Input.RMoveInput != Vector2.zero)
             {
-                NavigateInInventory();
+                SM.NavigateInventory(Input.RMoveInput);
             }
         }
     }
 
-    private void NavigateInInventory()
-    {
-        SM.QuickMenu[0].MoveIndex(Input.RMoveInput);
-
-    }
-
     private void CheckForToggleInventoryInput()
     {
-        if (Input.InventoryInputPressed && !SM.QuickMenu[0].isScreenOpened)
+        if (Input.InventoryInputPressed && !SM.IsInventoryOpen)
         {
             Input.UseInventoryInput();
-            SM.ToggleScreen(0);
+
+            SM.ToggleInventory();
+
             Input.playerInput.SwitchCurrentActionMap("Inventory");
         }
-        else if (Input.InventoryInputPressed && SM.QuickMenu[0].isScreenOpened)
+        else if (Input.InventoryInputPressed && SM.IsInventoryOpen)
         {
             Input.UseInventoryInput();
-            SM.ToggleScreen(0);
+
+            SM.ToggleInventory();
+
             Input.playerInput.SwitchCurrentActionMap("Gameplay");
         }
     }
+
     private void CheckForToggleToolInventoryInput()
     {
-        if (Input.ToolInventoryInputPressed && !SM.QuickMenu[1].isScreenOpened)
+        if (Input.ToolInventoryInputPressed && !SM.IsToolInventoryOpen)
         {
             Input.playerInput.SwitchCurrentActionMap("ToolInventory");
-            SM.ToggleScreen(1);
+
+            SM.ToggleToolInventory();
         }
-        if (!Input.ToolInventoryInputPressed && SM.QuickMenu[1].isScreenOpened)
+
+        if (!Input.ToolInventoryInputPressed && SM.IsToolInventoryOpen)
         {
             Input.playerInput.SwitchCurrentActionMap("Gameplay");
-            SM.ToggleScreen(1);
+
+            SM.ToggleToolInventory();
         }
-        //l'input est reset dans InputManager pour éviter les problèmes d'annulation d'input de unity lors du changement d'actionMap
+
+        // L'input est reset dans InputManager pour éviter
+        // les problèmes d'annulation d'input lors du changement d'ActionMap.
+    }
+
+    private void CheckForDropInput()
+    {
+        if (!Input.DropInputPressed)
+            return;
+
+        Input.UseDropInput();
+
+        if (!SM.IsInventoryOpen)
+            return;
+
+        float direction = player.Anim.isFacingRight ? 1f : -1f;
+
+        Vector3 dropPosition = player.transform.position
+            + new Vector3(direction * dropDistance, 0f, 0f);
+
+        OnDropItem.RaiseWithVector3(dropPosition);
     }
 }

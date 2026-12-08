@@ -1,34 +1,77 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 public class ScreenManager : MonoBehaviour
 {
-    [field:SerializeField] public QuickMenu[] QuickMenu { get; private set; } 
+    [Header("Quick Menus")]
+    [SerializeField] private Inventory inventory;
+    [SerializeField] private ToolInventory toolInventory;
+
+    [Header("HUD")]
+    [SerializeField] private Screen[] hud;
+
     [SerializeField] private GameManagerData gameManagerData;
 
-    public void OpenScreen(int i)
+    public bool IsInventoryOpen => inventory.isScreenOpened;
+    public bool IsToolInventoryOpen => toolInventory.isScreenOpened;
+
+    #region Quick Menus
+
+    public void ToggleInventory()
     {
-        QuickMenu[i].Open();
-    }
-    public void CloseScreen(int i)
-    {
-        QuickMenu[i].Close();
-    }
-    public void ToggleScreen(int i)
-    {
-        if (QuickMenu[i].isScreenOpened)
-        {
-            CloseScreen(i);        
-        }
-        else if (!QuickMenu[i].isScreenOpened)
-        {
-            OpenScreen(i);        
-        }
-            
+        ToggleScreen(inventory);
     }
 
+    public void ToggleToolInventory()
+    {
+        ToggleScreen(toolInventory);
+    }
+
+    public void NavigateInventory(Vector2 input)
+    {
+        inventory.MoveIndex(input);
+    }
+
+    #endregion
+
+    #region HUD
+
+    public void OpenHUD()
+    {
+        foreach (Screen screen in hud)
+        {
+            OpenScreen(screen);
+        }
+    }
+
+    public void CloseHUD()
+    {
+        foreach (Screen screen in hud)
+        {
+            CloseScreen(screen);
+        }
+    }
+
+    #endregion
+
+    #region Screen Operations
+
+    private void OpenScreen(Screen screen)
+    {
+        screen.Open();
+    }
+
+    private void CloseScreen(Screen screen)
+    {
+        screen.Close();
+    }
+
+    private void ToggleScreen(Screen screen)
+    {
+        if (screen.isScreenOpened)
+            CloseScreen(screen);
+        else
+            OpenScreen(screen);
+    }
+
+    #endregion
 }

@@ -44,6 +44,13 @@ public class GameEvent : ScriptableObject
             listeners[i].OnEventRaisedWithPlayerScript(player);
         }
     }
+    public void RaiseWithVector3(Vector3 position)
+    {
+        for (int i = 0; i < listeners.Count; i++)
+        {
+            listeners[i].OnEventRaisedWithVector3(position);
+        }
+    }
     public void RegisterListeners(GameEventListener listener)
     {
         if (!listeners.Contains(listener))

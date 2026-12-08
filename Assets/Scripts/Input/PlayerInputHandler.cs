@@ -14,6 +14,7 @@ public class PlayerInputHandler : MonoBehaviour
     public bool InteractInputPressed { get; private set; }
     public bool InventoryInputPressed;
     public bool ToolInventoryInputPressed;
+    public bool DropInputPressed { get; private set; }
 
     private void Start()
     {
@@ -104,6 +105,17 @@ public class PlayerInputHandler : MonoBehaviour
             }
         }
     }
+    public void OnDropInput(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            DropInputPressed = true;
+        }
+    }
 
+    public void UseDropInput()
+    {
+        DropInputPressed = false;
+    }
 
 }

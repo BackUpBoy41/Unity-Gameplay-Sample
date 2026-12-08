@@ -28,6 +28,7 @@ public class WeightComponent : MonoBehaviour
         Mathf.Max(0f, 1f
             + Lightness * windSensitivityFactor
             - Heaviness * windResistanceFactor);
+
     public float TotalWeight
     {
         get
@@ -47,6 +48,12 @@ public class WeightComponent : MonoBehaviour
 
             return weight;
         }
+    }
+    [SerializeField] private float debugTotalWeight;
+
+    private void Update()
+    {
+        debugTotalWeight = TotalWeight;
     }
 
     public float Lightness => Mathf.Max(0f, -TotalWeight);

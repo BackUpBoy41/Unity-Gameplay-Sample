@@ -148,6 +148,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8324555328276857648}
   - component: {fileID: 8801543407251293607}
+  - component: {fileID: 5593543876263698928}
   m_Layer: 7
   m_Name: Displayer
   m_TagString: Untagged
@@ -164,8 +165,8 @@ Transform:
   m_GameObject: {fileID: 5409051846784005438}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.5, y: 6, z: 0}
-  m_LocalScale: {x: 0.84556997, y: 0.84556997, z: 0.84556997}
+  m_LocalPosition: {x: 1.5, y: 1, z: 0}
+  m_LocalScale: {x: 0.25, y: 0.25, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8948746212986975165}
@@ -208,10 +209,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -464181149
+  m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: add8d0e243cf8b745ac6912a72b2feab, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c05c62a921854ac4e993defa62223da8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -222,3 +223,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &5593543876263698928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5409051846784005438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08127772734ccfe40975edeca2a46147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 8948746212986975165}
+  offset: {x: 3.4, y: 2.9, z: 1.91}

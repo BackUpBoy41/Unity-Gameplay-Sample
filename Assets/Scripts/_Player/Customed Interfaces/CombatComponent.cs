@@ -8,6 +8,8 @@ public class CombatComponent : MonoBehaviour
 
     [field: SerializeField] public Transform AttackCenter { get; private set; }
     [SerializeField] private float AttackRadius;
+    [SerializeField] private LayerMask enemyLayer;
+    [SerializeField] private int attackDamage = 10;
 
     public void Init(PlayerScript player)
     {
@@ -28,7 +30,24 @@ public class CombatComponent : MonoBehaviour
             AttackCenter.position = new Vector2(player.transform.position.x, player.transform.position.y + 3);
         }
     }
+    public void DealDamage()
+    {
+        Collider2D[] targets = Physics2D.OverlapCircleAll(
+            AttackCenter.position,
+            AttackRadius,
+            enemyLayer);
+        HashSet<MeleeDamageable> hitTargets = new HashSet<MeleeDamageable>();
 
+        foreach (Collider2D target in targets)
+        {
+            MeleeDamageable damageable = target.GetComponentInParent<MeleeDamageable>();
+
+            if (damageable != null && hitTargets.Add(damageable))
+            {
+                damageable.GetHit(attackDamage, player.Movement.RB);
+            }
+        }
+    }
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.white;

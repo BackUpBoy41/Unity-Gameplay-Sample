@@ -76,25 +76,27 @@ public class AnimComponent : MonoBehaviour
         }
     }
 
-
     public void PlaySlashAnim(string AttackPosition)
     {
         SetSlashPosition(AttackPosition);
 
         SlashRenderer.enabled = true;
         SlashRenderer.sprite = SlashSprites[0];
+
+        player.Combat.DealDamage();
     }
     public void CirculateInSlashAnim()
     {
         SlashRenderer.sprite = SlashSprites[1];
     }
-
     public void PlaySlashUpAnim(string AttackPosition)
     {
         SetSlashPosition(AttackPosition);
 
         SlashRenderer.enabled = true;
         SlashRenderer.sprite = SlashSprites[2];
+
+        player.Combat.DealDamage();
     }
     public void CirculateInSlashUpAnim()
     {

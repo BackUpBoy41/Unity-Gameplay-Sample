@@ -10,13 +10,14 @@ GameObject:
   m_Component:
   - component: {fileID: 420944979079394491}
   - component: {fileID: 5640903525095399365}
+  - component: {fileID: 884202284136252687}
   m_Layer: 7
   m_Name: Displayer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &420944979079394491
 Transform:
   m_ObjectHideFlags: 0
@@ -70,10 +71,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -464181149
+  m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: add8d0e243cf8b745ac6912a72b2feab, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c05c62a921854ac4e993defa62223da8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -84,6 +85,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &884202284136252687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6863392337123929351}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08127772734ccfe40975edeca2a46147, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 194690347437015368}
+  offset: {x: 3.4, y: 2.9, z: 0}
 --- !u!1 &7210788331179580245
 GameObject:
   m_ObjectHideFlags: 0

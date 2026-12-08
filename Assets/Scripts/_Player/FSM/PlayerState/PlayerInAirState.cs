@@ -52,6 +52,12 @@ public class PlayerInAirState : PlayerState
         {
             FSM.ChangeState(player.FSM.IdleState);
         }
+
+        if (Input.ToolInputPressed)
+        {
+            Input.UseToolInput();
+            player.UseTool.RaiseWithPlayerScript(player);
+        }
     }
     public override void PhysicsUpdate()
     {

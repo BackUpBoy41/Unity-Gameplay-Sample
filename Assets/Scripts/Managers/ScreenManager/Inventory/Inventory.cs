@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using static UnityEditor.Progress;
 
 public class Inventory : QuickMenu
 {
@@ -74,24 +76,49 @@ public class Inventory : QuickMenu
 
     #region Inventory Functions
     public void TryToPickItem(GameObject go)
+{
+    Item item = go.GetComponent<Item>();
+
+    if (item == null || item.Data == null ||
+        item.Data.ItemPrefab == null)
     {
-        for (int i = 0; i < Slots.Length; i++)
-        {
-            if (Slots[i].currentSlotItem == null)
-            {
-                Item item = go.GetComponent<Item>();
-                Slots[i].currentSlotItem = item.Data.ItemPrefab;
-                Slots[i].SlotItemRenderer.sprite = item.Data.ItemPic;
-                Destroy(go);
-                return;
-            }
+        Debug.LogWarning("Invalid item or missing prefab");
+        return;
+    }
 
-        }
+for (int i = 0; i < Slots.Length; i++)
+{
+    if (Slots[i].currentSlotItem == null)
+    {
+        Slots[i].currentSlotItem = item.Data.ItemPrefab;
+        Slots[i].SlotItemRenderer.sprite = item.Data.ItemPic;
+        Slots[i].SlotItemRenderer.enabled = true;
 
-        if (Slots[Slots.Length - 1].currentSlotItem != null)
-        {
-            Debug.Log("L'inventaire est plein");
-        }
+        Destroy(go);
+        return;
+    }
+}
+
+Debug.Log("L'inventaire est plein");
+}
+    public void DropSelectedItem(Vector3 dropPosition)
+    {
+        if (!isScreenOpened)
+            return;
+
+        InventorySlot slot = Slots[Index];
+
+        if (slot.currentSlotItem == null)
+            return;
+
+        Instantiate(
+            slot.currentSlotItem,
+            dropPosition,
+            Quaternion.identity);
+
+        slot.currentSlotItem = null;
+        slot.SlotItemRenderer.sprite = null;
+        slot.SlotItemRenderer.enabled = false;
     }
     #endregion
 

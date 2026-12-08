@@ -45,8 +45,15 @@ public class PlayerAttackState : PlayerAbilityState
 
     public override void LogicUpdate()
     {
-        base.LogicUpdate();
-        player.Movement.SetVelocity(player.Input.LMoveInput.x * player.Data.MoveXSpeed, player.Movement.RB.velocity.y);
+        base.LogicUpdate(); float windMultiplier = player.Weight.WindMultiplier;
+
+        if (!player.Radar.OnGround)
+        {
+            windMultiplier *= player.Wind.AirborneWindMultiplier;
+        }
+
+        player.Movement.SetVelocityX(player.Wind.GetModifiedVelocity(player.Input.LMoveInput.x * player.Data.MoveXSpeed, windMultiplier));
+
         player.Anim.FlipXCheck(player.Input.LMoveInput.x, player.transform);
         player.Anim.Animator.speed = player.Data.AttackSpeed/ normalizedSpeed;
 
