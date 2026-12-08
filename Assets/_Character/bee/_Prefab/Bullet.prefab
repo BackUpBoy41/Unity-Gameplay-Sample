@@ -186,7 +186,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   bee: {fileID: 0}
-  bulletSpeed: 75
+  bulletSpeed: 50
   rb: {fileID: -8481480050548092202}
   shouldBulletCrash: 0
 --- !u!114 &7284225604791176900

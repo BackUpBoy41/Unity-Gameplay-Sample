@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8908079421685873734}
   - component: {fileID: 8570010583621489089}
   - component: {fileID: 8345644334104780417}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: LineOfSight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -237,7 +237,7 @@ GameObject:
   - component: {fileID: 9180468062719570665}
   - component: {fileID: 3038418239343014024}
   - component: {fileID: 4860498424035076481}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: ShootingRange
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -320,6 +320,7 @@ GameObject:
   - component: {fileID: 7516093650020066339}
   - component: {fileID: 6008619257601621357}
   - component: {fileID: 7516093650020066338}
+  - component: {fileID: 3313689765080736197}
   m_Layer: 9
   m_Name: Bee
   m_TagString: Bee
@@ -337,7 +338,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -13.741254, y: 4.1310086, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8235824445795208754}
@@ -427,8 +428,51 @@ MonoBehaviour:
   currentTarget: {fileID: 0}
   AnimEvent: {fileID: 9149119582298257249}
   <rb>k__BackingField: {fileID: 7516093650020066339}
-  SwarmAttacked: {fileID: 11400000, guid: 4b164519dbdb71542908eccb8e0ff59c, type: 2}
+  SwarmAttacked: {fileID: 11400000, guid: 049afebbaa937454a8466d233f36bdc6, type: 2}
   BodyCollider: {fileID: 6008619257601621357}
+--- !u!114 &3313689765080736197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7516093650020066342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909311c8015aaa5449d056f15777fa45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameEvent: {fileID: 11400000, guid: 049afebbaa937454a8466d233f36bdc6, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithInt:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithRb:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7516093650020066338}
+        m_TargetAssemblyTypeName: Bee, Assembly-CSharp
+        m_MethodName: BeeCounterAttack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  responseWithGameObject:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithPlayerScript:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithVector3:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &9173671741915124758
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,4 +610,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sprite: {fileID: 3925955791813184191}
   SpriteMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  FlashMaterial: {fileID: 2100000, guid: 1ce34650e43c6e542a56fb8afe8d4a9c, type: 2}
+  FlashMaterial: {fileID: 2100000, guid: 49a0580495608bd45b4c81ef305c7cca, type: 2}

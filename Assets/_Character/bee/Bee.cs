@@ -81,28 +81,29 @@ public class Bee : MonoBehaviour, INeedTarget
         ShotState = new BeeShotState(this, fsm, Data, "shot");
         GatherFlowerState = new BeeGatherFlowerState(this, fsm, Data, "gather");
     }
+
     public void BeeCounterAttack(Rigidbody2D target)
-    {   
+    {
+        if (FlyState.isThereFlower)
+            return;
+
         GetTarget(target);
-        if(fsm.CurrentState == FlyState)
+
+        if (fsm.CurrentState == FlyState)
         {
             fsm.ChangeState(AttackState);
         }
-        else
-        {
-            return;
-        }
-        
     }
+
     public void FocusAttack(Rigidbody2D target)
     {
+        Debug.Log("FocusAttack target : " + target);
         SwarmAttacked?.RaiseWithrb(target);
     }
-
     public void GetTarget(Rigidbody2D target)
     {
+        Debug.Log("GetTarget target : " + target);
         currentTarget = target;
     }
-
     #endregion
 }

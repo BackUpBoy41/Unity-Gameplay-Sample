@@ -25,13 +25,19 @@ public class BeeFlower : MonoBehaviour
         if (bee == null)
             return;
 
-        if (bee.fsm.CurrentState != bee.FlyState)
+        if (bee.fsm.CurrentState == bee.GatherFlowerState)
             return;
 
         if (bee.FlyState.isThereFlower)
             return;
 
         reservedBee = bee;
+
+        if (bee.fsm.CurrentState != bee.FlyState)
+        {
+            bee.fsm.ChangeState(bee.FlyState);
+        }
+
         bee.FlyState.GatherFlower(this, TopOfFlower);
     }
 

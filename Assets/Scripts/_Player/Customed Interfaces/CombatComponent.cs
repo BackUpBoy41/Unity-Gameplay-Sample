@@ -40,7 +40,9 @@ public class CombatComponent : MonoBehaviour
 
         foreach (Collider2D target in targets)
         {
-            MeleeDamageable damageable = target.GetComponentInParent<MeleeDamageable>();
+            Debug.Log(target);
+            MeleeDamageable damageable = target.GetComponentInChildren<MeleeDamageable>();
+            Debug.Log(damageable);
 
             if (damageable != null && hitTargets.Add(damageable))
             {
