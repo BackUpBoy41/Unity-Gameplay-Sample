@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152a4090fbb8a11409ba0550d5e92a48, type: 3}
+  m_Name: Introduction Dialogue
+  m_EditorClassIdentifier: 
+  NodeDatas:
+  - DialogueNodeTitle: Dialogue Node 1
+    GUID: f00ad716-49b4-4ac4-b827-579e8781cbc5
+    DialogueText: 'Hoy !! '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 312, y: 136}
+  - DialogueNodeTitle: Dialogue Node 2
+    GUID: 396f07b9-6b2e-44bd-8fe8-96f5a008838d
+    DialogueText: 'Hey !! Attention !! '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 548, y: 149}
+  - DialogueNodeTitle: Dialogue Node 3
+    GUID: 987dbd28-1e7d-4693-9f2d-b7476037974f
+    DialogueText: "Tu as failli m'\xE9craser avec tes b\xEAtises !! "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 768, y: 149}
+  - DialogueNodeTitle: Dialogue Node 4
+    GUID: 68c1cfd4-b007-42f2-82f8-9661f56bac8e
+    DialogueText: Bon, allez....
+    OutputPorts:
+    - Choice 1
+    Position: {x: 1058, y: 149}
+  - DialogueNodeTitle: Dialogue Node 5
+    GUID: aa0409ee-7348-46b8-9d41-d7117df8683c
+    DialogueText: Je te pardonne
+    OutputPorts:
+    - Choice 1
+    Position: {x: 1260, y: 149}
+  - DialogueNodeTitle: Dialogue Node 6
+    GUID: 7fb737ec-4acb-4f63-b87a-a03c409f6c47
+    DialogueText: 'Tiens tant que tu y es. Tu peux m''attraper cette pomme et me
+      la donner ? '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 1485, y: 149}
+  LinkDatas:
+  - BaseNodeGUID: f00ad716-49b4-4ac4-b827-579e8781cbc5
+    PortName: Choice 1
+    TargtetNodeGUID: 396f07b9-6b2e-44bd-8fe8-96f5a008838d
+  - BaseNodeGUID: 396f07b9-6b2e-44bd-8fe8-96f5a008838d
+    PortName: Choice 1
+    TargtetNodeGUID: 987dbd28-1e7d-4693-9f2d-b7476037974f
+  - BaseNodeGUID: 987dbd28-1e7d-4693-9f2d-b7476037974f
+    PortName: Choice 1
+    TargtetNodeGUID: 68c1cfd4-b007-42f2-82f8-9661f56bac8e
+  - BaseNodeGUID: 68c1cfd4-b007-42f2-82f8-9661f56bac8e
+    PortName: Choice 1
+    TargtetNodeGUID: aa0409ee-7348-46b8-9d41-d7117df8683c
+  - BaseNodeGUID: aa0409ee-7348-46b8-9d41-d7117df8683c
+    PortName: Choice 1
+    TargtetNodeGUID: 7fb737ec-4acb-4f63-b87a-a03c409f6c47

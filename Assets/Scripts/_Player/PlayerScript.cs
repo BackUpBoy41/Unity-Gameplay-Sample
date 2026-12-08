@@ -82,19 +82,19 @@ public class PlayerScript : MonoBehaviour
             Radar.InteractableRadar.nearestInteractable.Interact();
         }
     }
+    public void PausePlayer()
+    {
+        Movement.SetVelocityZero();
+        Movement.CanSetVelocity = false;
+        Anim.canFlipX = false;
+        FSM.canChangeState = false;
+    }
 
-
-    private void ResumePlayer()
+    public void ResumePlayer()
     {
         Movement.CanSetVelocity = true;
         Anim.canFlipX = true;
         FSM.canChangeState = true;
-    }
-    private void PausePlayer()
-    {
-        Movement.CanSetVelocity = false;
-        Anim.canFlipX = false;
-        FSM.canChangeState = false;
     }
     #endregion
 }

@@ -15,6 +15,7 @@ public class DialogueGraphView : GraphView
     public readonly Vector2 defaultNodeSize = new Vector2(150, 200);
 
 
+
     public DialogueGraphView()
     {
         AddBackground();

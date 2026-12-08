@@ -6,11 +6,13 @@ using UnityEngine.EventSystems;
 
 public class BeeFlyState : BeeState
 {
-    private float lastPositionChangeTime; // Temps du dernier changement de position
+    private float lastPositionChangeTime; 
     public bool isThereFlower = false;
     public Transform TopOfFlower;
-     // Intervalle entre chaque changement de position (en secondes)
-    
+    public BeeFlower TargetFlower { get; private set; }
+
+    private const float SnapDistance = 1f;
+
     public BeeFlyState(Bee bee, BeeStateMachine fsm, BugData beeData, string animBoolName) : base(bee, fsm, beeData, animBoolName)
     {
     }
@@ -18,18 +20,41 @@ public class BeeFlyState : BeeState
     {
         base.Enter();
     }
-
     public override void Exit()
     {
         base.Exit();
-    }
 
+        if (TargetFlower != null && TopOfFlower != null)
+        {
+            float distance = Vector2.Distance(
+                bee.transform.position,
+                TopOfFlower.position
+            );
+
+            if (distance > SnapDistance)
+            {
+                TargetFlower.ReleaseReservation(bee);
+
+                TargetFlower = null;
+                TopOfFlower = null;
+                isThereFlower = false;
+            }
+        }
+    }
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        Fly();
-    }
 
+        if (isThereFlower && TopOfFlower != null)
+        {
+            ApproachFlower();
+        }
+        else
+        {
+            isThereFlower = false;
+            Fly();
+        }
+    }
 
     public override void PhysicsUpdate()
     {
@@ -69,21 +94,25 @@ public class BeeFlyState : BeeState
             }
         }
     }
-    public void GatherFlower(Transform LocalTopOfFlower)
+    public void GatherFlower(BeeFlower flower, Transform flowerTop)
     {
-        TopOfFlower = LocalTopOfFlower;
-        GetCloseToFlower(LocalTopOfFlower);
+        TargetFlower = flower;
+        TopOfFlower = flowerTop;
+        isThereFlower = true;
+    }
 
-        float distanceThreshold = 10f; // Définir un seuil de distance acceptable
+    private void ApproachFlower()
+    {
+        Vector2 direction =
+            (Vector2)TopOfFlower.position -
+            (Vector2)bee.transform.position;
 
-        if (Vector2.Distance(bee.transform.position, LocalTopOfFlower.position) <= distanceThreshold)
+        if (direction.magnitude <= SnapDistance)
         {
             fsm.ChangeState(bee.GatherFlowerState);
+            return;
         }
-    }
-    public void GetCloseToFlower(Transform TopOfFlower)
-    {
-        Vector2 TargetPosition = ((Vector2)TopOfFlower.position - (Vector2)bee.transform.position).normalized;
-        bee.rb.velocity = TargetPosition * bee.Data._flySpeed;
+
+        bee.rb.velocity = direction.normalized * bee.Data._flySpeed;
     }
 }

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152a4090fbb8a11409ba0550d5e92a48, type: 3}
+  m_Name: Fourth Apple Dialogue
+  m_EditorClassIdentifier: 
+  NodeDatas:
+  - DialogueNodeTitle: Dialogue Node 3
+    GUID: 81288d0f-ef6e-47b7-b470-c5c26acc340c
+    DialogueText: 'Miam ! Miam ! hm... '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 625, y: 87}
+  - DialogueNodeTitle: Dialogue Node 2
+    GUID: cc1c04a5-79c1-419e-82ca-3c8d9c91697d
+    DialogueText: "Mais o\xF9 tu l'as trouv\xE9 ??? "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 408, y: 87}
+  - DialogueNodeTitle: Dialogue Node 1
+    GUID: 264af1b2-b30f-410a-922e-e8c70751352c
+    DialogueText: "Une quatri\xE8me pomme ?? "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 191, y: 87}
+  - DialogueNodeTitle: Dialogue Node 6
+    GUID: 583d5edf-57b3-4a38-99f5-1e3619d057bf
+    DialogueText: Succulent...
+    OutputPorts:
+    - Choice 1
+    Position: {x: 1456, y: 73}
+  - DialogueNodeTitle: Dialogue Node 4
+    GUID: f5cfa47a-3d0a-416c-8eb8-2f457ac65fdb
+    DialogueText: 'hm... '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 1256, y: 73}
+  - DialogueNodeTitle: Dialogue Node 5
+    GUID: 28845bae-9506-4036-bc08-09e63f010b29
+    DialogueText: Delicieux...
+    OutputPorts:
+    - Choice 1
+    Position: {x: 1071, y: 87}
+  - DialogueNodeTitle: Dialogue Node 7
+    GUID: 2f0e7662-5d1c-475e-b884-7e38738eb595
+    DialogueText: Hm....
+    OutputPorts:
+    - Choice 1
+    Position: {x: 836, y: 87}
+  LinkDatas:
+  - BaseNodeGUID: 264af1b2-b30f-410a-922e-e8c70751352c
+    PortName: Choice 1
+    TargtetNodeGUID: cc1c04a5-79c1-419e-82ca-3c8d9c91697d
+  - BaseNodeGUID: cc1c04a5-79c1-419e-82ca-3c8d9c91697d
+    PortName: Choice 1
+    TargtetNodeGUID: 81288d0f-ef6e-47b7-b470-c5c26acc340c
+  - BaseNodeGUID: 28845bae-9506-4036-bc08-09e63f010b29
+    PortName: Choice 1
+    TargtetNodeGUID: f5cfa47a-3d0a-416c-8eb8-2f457ac65fdb
+  - BaseNodeGUID: f5cfa47a-3d0a-416c-8eb8-2f457ac65fdb
+    PortName: Choice 1
+    TargtetNodeGUID: 583d5edf-57b3-4a38-99f5-1e3619d057bf
+  - BaseNodeGUID: 81288d0f-ef6e-47b7-b470-c5c26acc340c
+    PortName: Choice 1
+    TargtetNodeGUID: 2f0e7662-5d1c-475e-b884-7e38738eb595
+  - BaseNodeGUID: 2f0e7662-5d1c-475e-b884-7e38738eb595
+    PortName: Choice 1
+    TargtetNodeGUID: 28845bae-9506-4036-bc08-09e63f010b29

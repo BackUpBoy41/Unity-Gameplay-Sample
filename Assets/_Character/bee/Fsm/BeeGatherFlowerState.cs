@@ -11,8 +11,12 @@ public class BeeGatherFlowerState : BeeState
     public override void Enter()
     {
         base.Enter();
+
+        bee.rb.velocity = Vector2.zero;
         bee.transform.position = bee.FlyState.TopOfFlower.position;
         bee.BodyCollider.isTrigger = true;
+
+        bee.FlyState.TargetFlower.OnBeeLanded();
     }
 
     public override void Exit()

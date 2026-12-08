@@ -76,49 +76,91 @@ public class Inventory : QuickMenu
 
     #region Inventory Functions
     public void TryToPickItem(GameObject go)
-{
-    Item item = go.GetComponent<Item>();
-
-    if (item == null || item.Data == null ||
-        item.Data.ItemPrefab == null)
     {
-        Debug.LogWarning("Invalid item or missing prefab");
-        return;
-    }
+        Item item = go.GetComponent<Item>();
 
-for (int i = 0; i < Slots.Length; i++)
-{
-    if (Slots[i].currentSlotItem == null)
-    {
-        Slots[i].currentSlotItem = item.Data.ItemPrefab;
-        Slots[i].SlotItemRenderer.sprite = item.Data.ItemPic;
-        Slots[i].SlotItemRenderer.enabled = true;
-
-        Destroy(go);
-        return;
-    }
-}
-
-Debug.Log("L'inventaire est plein");
-}
-    public void DropSelectedItem(Vector3 dropPosition)
-    {
-        if (!isScreenOpened)
+        if (item == null || item.Data == null || item.Data.ItemPrefab == null)
+        {
+            Debug.LogWarning("Invalid item or missing prefab");
             return;
+        }
 
+        for (int i = 0; i < Slots.Length; i++)
+        {
+            if (Slots[i].currentSlotItem == null)
+            {
+                Slots[i].currentSlotItem = item.Data.ItemPrefab;
+                Slots[i].SlotItemRenderer.sprite = item.Data.ItemPic;
+                Slots[i].SlotItemRenderer.enabled = true;
+
+                Destroy(go);
+                return;
+            }
+        }
+
+        Debug.Log("L'inventaire est plein");
+    }
+
+    public void DropSelectedItem(Vector3 position)
+    {
         InventorySlot slot = Slots[Index];
 
         if (slot.currentSlotItem == null)
             return;
 
-        Instantiate(
-            slot.currentSlotItem,
-            dropPosition,
-            Quaternion.identity);
+        Instantiate(slot.currentSlotItem, position, Quaternion.identity);
 
+        RemoveItem(slot);
+    }
+
+    public int CountItems(ItemData itemData)
+    {
+        int count = 0;
+
+        foreach (InventorySlot slot in Slots)
+        {
+            if (slot.currentSlotItem == null)
+                continue;
+
+            Item item = slot.currentSlotItem.GetComponent<Item>();
+
+            if (item != null && item.Data == itemData)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private void RemoveItem(InventorySlot slot)
+    {
         slot.currentSlotItem = null;
         slot.SlotItemRenderer.sprite = null;
         slot.SlotItemRenderer.enabled = false;
+    }
+    public int RemoveItems(ItemData itemData, int quantity)
+    {
+        int removedCount = 0;
+
+        foreach (InventorySlot slot in Slots)
+        {
+            if (removedCount >= quantity)
+                break;
+
+            if (slot.currentSlotItem == null)
+                continue;
+
+            Item item = slot.currentSlotItem.GetComponent<Item>();
+
+            if (item != null && item.Data == itemData)
+            {
+                RemoveItem(slot);
+                removedCount++;
+            }
+        }
+
+        return removedCount;
     }
     #endregion
 

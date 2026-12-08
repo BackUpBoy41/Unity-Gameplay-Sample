@@ -18,14 +18,23 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameEvent OnDropItem;
     [SerializeField] private float dropDistance = 2f;
 
+    [SerializeField] private DialogueManager dialogueManager;
+    private bool hasNavigatedDialogue;
     private void Update()
     {
+        if (dialogueManager.hasDialogueStarted)
+        {
+            CheckForNavigateInDialogue();
+            return;
+        }
+
+        hasNavigatedDialogue = false;
+
         CheckForToggleInventoryInput();
         CheckForToggleToolInventoryInput();
         CheckForNavigateInInventory();
         CheckForDropInput();
     }
-
     private void CheckForNavigateInInventory()
     {
         if (SM.IsInventoryOpen)
@@ -93,5 +102,31 @@ public class GameManager : MonoBehaviour
             + new Vector3(direction * dropDistance, 0f, 0f);
 
         OnDropItem.RaiseWithVector3(dropPosition);
+    }
+
+    private void CheckForNavigateInDialogue()
+    {
+        if (!dialogueManager.IsWaitingForChoice)
+        {
+            hasNavigatedDialogue = false;
+            return;
+        }
+
+        float verticalInput = Input.LMoveInput.y;
+
+        if (Mathf.Abs(verticalInput) < 0.5f)
+        {
+            hasNavigatedDialogue = false;
+            return;
+        }
+
+        if (hasNavigatedDialogue)
+            return;
+
+        int direction = verticalInput > 0 ? -1 : 1;
+
+        dialogueManager.DialogueScreen.MoveChoiceIndex(direction);
+
+        hasNavigatedDialogue = true;
     }
 }

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152a4090fbb8a11409ba0550d5e92a48, type: 3}
+  m_Name: Third Apple Data
+  m_EditorClassIdentifier: 
+  NodeDatas:
+  - DialogueNodeTitle: Dialogue Node 1
+    GUID: 50e3cf66-9574-4398-a573-2d538b24892c
+    DialogueText: "Une troisi\xE8me pomme !!??? "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 160, y: 94}
+  - DialogueNodeTitle: Dialogue Node 2
+    GUID: ab25c64a-3f79-49d7-9fa8-07c5e4d90b6d
+    DialogueText: 'Mais non.... '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 384, y: 94}
+  - DialogueNodeTitle: Dialogue Node 4
+    GUID: e6d461d0-35b4-42c5-aa70-cf0657e5a502
+    DialogueText: "\xE9vite de prendre la grosse t\xEAte"
+    OutputPorts:
+    - Choice 1
+    Position: {x: 865, y: 94}
+  - DialogueNodeTitle: Dialogue Node 5
+    GUID: e098b505-69d1-4d97-84f0-3f71069939f0
+    DialogueText: "D\xE9j\xE0 que t'as les chevilles qui enfle"
+    OutputPorts:
+    - Choice 1
+    Position: {x: 1089, y: 94}
+  - DialogueNodeTitle: Dialogue Node 3
+    GUID: c0f74141-03b6-48d2-bce9-db2d910e5940
+    DialogueText: "\xE7a commence \xE0 \xEAtre veccent l\xE0 "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 627, y: 94}
+  LinkDatas:
+  - BaseNodeGUID: 50e3cf66-9574-4398-a573-2d538b24892c
+    PortName: Choice 1
+    TargtetNodeGUID: ab25c64a-3f79-49d7-9fa8-07c5e4d90b6d
+  - BaseNodeGUID: ab25c64a-3f79-49d7-9fa8-07c5e4d90b6d
+    PortName: Choice 1
+    TargtetNodeGUID: c0f74141-03b6-48d2-bce9-db2d910e5940
+  - BaseNodeGUID: c0f74141-03b6-48d2-bce9-db2d910e5940
+    PortName: Choice 1
+    TargtetNodeGUID: e6d461d0-35b4-42c5-aa70-cf0657e5a502
+  - BaseNodeGUID: e6d461d0-35b4-42c5-aa70-cf0657e5a502
+    PortName: Choice 1
+    TargtetNodeGUID: e098b505-69d1-4d97-84f0-3f71069939f0

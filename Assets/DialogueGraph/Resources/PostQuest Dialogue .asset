@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 152a4090fbb8a11409ba0550d5e92a48, type: 3}
+  m_Name: 'PostQuest Dialogue '
+  m_EditorClassIdentifier: 
+  NodeDatas:
+  - DialogueNodeTitle: Dialogue Node 2
+    GUID: 25d4a56b-5510-4954-a5b0-bb1beb9f12c2
+    DialogueText: Il y a plus de pomme
+    OutputPorts:
+    - Choice 1
+    Position: {x: 402, y: 157}
+  - DialogueNodeTitle: Dialogue Node 4
+    GUID: f50187a2-9075-4c11-9879-13e52f12e7e9
+    DialogueText: 'Rentre chez toi petit. '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 830, y: 157}
+  - DialogueNodeTitle: Dialogue Node 1
+    GUID: d5d63841-21ca-4acb-af11-d505667b43c9
+    DialogueText: 'Qu''est-ce que tu attends ? '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 187, y: 157}
+  - DialogueNodeTitle: Dialogue Node 3
+    GUID: 28952eae-14b3-4544-abbb-28024beb8f95
+    DialogueText: "le jeu est termin\xE9. "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 636, y: 157}
+  LinkDatas:
+  - BaseNodeGUID: d5d63841-21ca-4acb-af11-d505667b43c9
+    PortName: Choice 1
+    TargtetNodeGUID: 25d4a56b-5510-4954-a5b0-bb1beb9f12c2
+  - BaseNodeGUID: 25d4a56b-5510-4954-a5b0-bb1beb9f12c2
+    PortName: Choice 1
+    TargtetNodeGUID: 28952eae-14b3-4544-abbb-28024beb8f95
+  - BaseNodeGUID: 28952eae-14b3-4544-abbb-28024beb8f95
+    PortName: Choice 1
+    TargtetNodeGUID: f50187a2-9075-4c11-9879-13e52f12e7e9

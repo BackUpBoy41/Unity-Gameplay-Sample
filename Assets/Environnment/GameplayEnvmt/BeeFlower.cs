@@ -5,23 +5,47 @@ using UnityEngine;
 public class BeeFlower : MonoBehaviour
 {
     [SerializeField] private Transform TopOfFlower;
-    [field: SerializeField] public bool isThereABeeOnFlower { get; private set; }
     [SerializeField] private PoisonousFlower PF;
-    private void OnTriggerEnter2D(Collider2D collision)
+
+    [field: SerializeField]
+    public bool isThereABeeOnFlower { get; private set; }
+
+    private Bee reservedBee;
+
+    private void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision.CompareTag("Bee"))
+        if (reservedBee != null || isThereABeeOnFlower)
+            return;
+
+        if (!collision.CompareTag("Bee"))
+            return;
+
+        Bee bee = collision.GetComponent<Bee>();
+
+        if (bee == null)
+            return;
+
+        if (bee.fsm.CurrentState != bee.FlyState)
+            return;
+
+        if (bee.FlyState.isThereFlower)
+            return;
+
+        reservedBee = bee;
+        bee.FlyState.GatherFlower(this, TopOfFlower);
+    }
+
+    public void OnBeeLanded()
+    {
+        isThereABeeOnFlower = true;
+        StartCoroutine(PF.CatchBee());
+    }
+
+    public void ReleaseReservation(Bee bee)
+    {
+        if (reservedBee == bee && !isThereABeeOnFlower)
         {
-            Bee bee = collision.GetComponent<Bee>();
-            if (bee != null)
-            {
-                bee.FlyState.isThereFlower = true;
-                bee.FlyState.GatherFlower(TopOfFlower);
-                StartCoroutine(PF.CatchBee());
-            }
-            else
-            {
-                return;
-            }
+            reservedBee = null;
         }
     }
 }
