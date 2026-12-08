@@ -13,30 +13,43 @@ public class PlayerGroundedState : PlayerState
         base.EnterState();
     }
 
-
     public override void LogicUpdate()
     {
         base.LogicUpdate();
-        player.Movement.SetVelocityX(
-        player.Wind.GetModifiedVelocity(
-        player.Data.MoveXSpeed * Input.LMoveInput.x,
-        player.Weight.WindMultiplier));
+
+        if (FSM.currentState == FSM.CrouchState)
+        {
+            player.Movement.SetVelocityX(player.Wind.GetModifiedVelocity(0f, player.Weight.CrouchWindMultiplier));
+        }
+        else
+        {
+            player.Movement.SetVelocityX(player.Wind.GetModifiedVelocity(player.Data.MoveXSpeed * Input.LMoveInput.x, player.Weight.WindMultiplier));
+        }
+
         player.Anim.FlipXCheck(Input.LMoveInput.x, player.transform);
 
         if (!player.Radar.OnGround)
         {
-            FSM.ChangeState(player.FSM.InAirState);
+            FSM.ChangeState(FSM.InAirState);
+            return;
         }
-        if (Input.JumpInputPressed && player.Radar.OnGround)
-        {        
-            FSM.ChangeState(player.FSM.JumpState);
+
+        if (Input.JumpInputPressed && !(player.FSM.currentState == player.FSM.CrouchState))
+        {
+            FSM.ChangeState(FSM.JumpState);
+            return;
         }
+        if (Input.CrouchInputPressed)
+        {
+            FSM.ChangeState(FSM.CrouchState);
+            return;
+        }
+
         if (Input.ToolInputPressed)
         {
             Input.UseToolInput();
             player.UseTool.RaiseWithPlayerScript(player);
         }
-
     }
 
     public override void PhysicsUpdate()

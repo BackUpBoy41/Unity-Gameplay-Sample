@@ -9,17 +9,25 @@ public class WindComponent : MonoBehaviour
     [SerializeField] private float airborneWindMultiplier = 1.25f;
 
     public float AirborneWindMultiplier => airborneWindMultiplier;
-
-    private float windVelocity;
-    private float targetWindVelocity;
+    [Header("Debug")]
+    [SerializeField] private float windVelocity;
+    [SerializeField] private float targetWindVelocity;
 
     public float WindVelocity => windVelocity;
+    [SerializeField] private float gustAcceleration = 80f;
 
     private void FixedUpdate()
     {
-        float acceleration = targetWindVelocity == 0f
-            ? windDeceleration
-            : windAcceleration;
+        float acceleration = windAcceleration;
+
+        if (targetWindVelocity == 0f)
+        {
+            acceleration = windDeceleration;
+        }
+        else if (Mathf.Abs(targetWindVelocity) > 20f || Mathf.Abs(windVelocity) > 20f)
+        {
+            acceleration = gustAcceleration;
+        }
 
         windVelocity = Mathf.MoveTowards(
             windVelocity,

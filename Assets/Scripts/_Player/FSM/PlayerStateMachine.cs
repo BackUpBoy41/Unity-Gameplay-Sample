@@ -11,6 +11,7 @@ public class PlayerStateMachine
     public PlayerInAirState InAirState { get; private set; }
     public PlayerAttackState AttackState { get; private set; }
     public PlayerMiningState MiningState { get; private set; }
+    public PlayerCrouchState CrouchState { get; private set; }
 
     public PlayerState currentState;
     public bool canChangeState = true;
@@ -24,6 +25,7 @@ public class PlayerStateMachine
         InAirState = new PlayerInAirState(player, "InAir");
         AttackState = new PlayerAttackState(player, "Attack", "AttackUp");
         MiningState = new PlayerMiningState(player, "Mining");
+        CrouchState = new PlayerCrouchState(player, "Crouch");
     }
 
     public void Initialize(PlayerState firstState)

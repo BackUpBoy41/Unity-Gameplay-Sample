@@ -14,20 +14,21 @@ public class WeightComponent : MonoBehaviour
 
     public float MaxFallSpeed => maxFallSpeed;
 
-    public float GlideFallSpeed =>
-        Mathf.Lerp(minGlideSpeed, maxFallSpeed, GlideMultiplier);
+    public float GlideFallSpeed => Mathf.Lerp(minGlideSpeed, maxFallSpeed, GlideMultiplier);
 
     [SerializeField] private float heavyGravityFactor = 0.25f;
 
-    public float GravityMultiplier =>
-        1f + Heaviness * heavyGravityFactor;
+    public float GravityMultiplier => 1f + Heaviness * heavyGravityFactor;
     [SerializeField] private float windResistanceFactor = 0.25f;
     [SerializeField] private float windSensitivityFactor = 0.15f;
 
-    public float WindMultiplier =>
-        Mathf.Max(0f, 1f
-            + Lightness * windSensitivityFactor
-            - Heaviness * windResistanceFactor);
+    public float WindMultiplier => Mathf.Max(0f, 1f + Lightness * windSensitivityFactor - Heaviness * windResistanceFactor);
+
+    [SerializeField] private float minimumAnchoringWeight = 3f;
+
+    public bool CanAnchor => Heaviness >= minimumAnchoringWeight;
+
+    public float CrouchWindMultiplier => CanAnchor ? 0f : WindMultiplier;
 
     public float TotalWeight
     {

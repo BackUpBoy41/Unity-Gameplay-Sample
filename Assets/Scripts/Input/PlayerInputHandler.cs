@@ -15,6 +15,7 @@ public class PlayerInputHandler : MonoBehaviour
     public bool InventoryInputPressed;
     public bool ToolInventoryInputPressed;
     public bool DropInputPressed { get; private set; }
+    public bool CrouchInputPressed { get; private set; }
 
     private void Start()
     {
@@ -117,5 +118,12 @@ public class PlayerInputHandler : MonoBehaviour
     {
         DropInputPressed = false;
     }
+    public void OnCrouchInput(InputAction.CallbackContext context)
+    {
+        if (context.started)
+            CrouchInputPressed = true;
 
+        if (context.canceled)
+            CrouchInputPressed = false;
+    }
 }
