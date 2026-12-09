@@ -39,7 +39,7 @@ public class PlayerGroundedState : PlayerState
             FSM.ChangeState(FSM.JumpState);
             return;
         }
-        if (Input.CrouchInputPressed)
+        if (Input.CrouchInputPressed && FSM.currentState != FSM.CrouchState)
         {
             FSM.ChangeState(FSM.CrouchState);
             return;

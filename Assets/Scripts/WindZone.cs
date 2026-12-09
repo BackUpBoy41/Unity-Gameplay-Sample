@@ -10,10 +10,14 @@ public class WindZone : MonoBehaviour
     [SerializeField] private float gustVelocity = -60f;
     [SerializeField] private float normalDuration = 5f;
     [SerializeField] private float gustDuration = 3f;
-
+    [Header("Gravity Override")]
+    [SerializeField] private bool overrideGravity = false;
+    [SerializeField] private float gravityMultiplier = 0.5f;
+    [SerializeField] private float gravityRecoveryDuration = 0.5f;
     [Header("Debug")]
     [SerializeField] private float timer;
     [SerializeField] private bool isGusting;
+
 
     private PlayerScript player;
 
@@ -32,13 +36,17 @@ public class WindZone : MonoBehaviour
             isGusting = !isGusting;
 
             if (player != null)
-                player.Wind.SetWind(GetCurrentWindVelocity());
+            {
+                ApplyWind();
+            }
         }
     }
 
-    private float GetCurrentWindVelocity()
+    private Vector2 GetCurrentWindVelocity()
     {
-        return enableGusts && isGusting ? gustVelocity : windVelocity;
+        float velocity = enableGusts && isGusting ? gustVelocity : windVelocity;
+
+        return (Vector2)transform.right * velocity;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -48,8 +56,13 @@ public class WindZone : MonoBehaviour
         if (enteringPlayer == null)
             return;
 
-        player = enteringPlayer;
-        player.Wind.SetWind(GetCurrentWindVelocity());
+        player = enteringPlayer; 
+        ApplyWind();
+
+        if (overrideGravity)
+        {
+            player.Movement.gravity.OverrideGravity(gravityMultiplier);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -59,7 +72,24 @@ public class WindZone : MonoBehaviour
         if (exitingPlayer != null && exitingPlayer == player)
         {
             player.Wind.ClearWind();
+
+            if (overrideGravity)
+            {
+                player.Movement.gravity.ReleaseGravityOverride(gravityRecoveryDuration);
+            }
+
             player = null;
         }
+    }
+    private void ApplyWind()
+    {
+        float surfaceY = 0f;
+
+        if (overrideGravity)
+        {
+            surfaceY = GetComponent<Collider2D>().bounds.max.y;
+        }
+
+        player.Wind.SetWind(GetCurrentWindVelocity(), overrideGravity, surfaceY);
     }
 }
