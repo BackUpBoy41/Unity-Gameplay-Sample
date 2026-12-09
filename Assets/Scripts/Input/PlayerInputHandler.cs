@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class PlayerInputHandler : MonoBehaviour
 {
@@ -16,6 +17,7 @@ public class PlayerInputHandler : MonoBehaviour
     public bool ToolInventoryInputPressed;
     public bool DropInputPressed { get; private set; }
     public bool CrouchInputPressed { get; private set; }
+    private ButtonControl toolInventoryButton;
 
     private void Start()
     {
@@ -93,17 +95,20 @@ public class PlayerInputHandler : MonoBehaviour
     {
         if (context.started)
         {
+            toolInventoryButton = context.control as ButtonControl;
             ToolInventoryInputPressed = true;
         }
     }
+
     private void CheckForInventoryInputReleased()
     {
-        if (ToolInventoryInputPressed == true)
+        if (!ToolInventoryInputPressed)
+            return;
+
+        if (toolInventoryButton == null || !toolInventoryButton.isPressed)
         {
-            if (Keyboard.current[Key.Digit1].wasReleasedThisFrame)
-            {
-                ToolInventoryInputPressed = false;
-            }
+            ToolInventoryInputPressed = false;
+            toolInventoryButton = null;
         }
     }
     public void OnDropInput(InputAction.CallbackContext context)

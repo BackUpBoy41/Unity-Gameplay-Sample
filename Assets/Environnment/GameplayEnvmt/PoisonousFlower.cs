@@ -46,7 +46,7 @@ public class PoisonousFlower : MonoBehaviour
     }
     public IEnumerator CatchBee()
     {
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(0.5f);
         fsm.ChangeState(Close);
     }
 }

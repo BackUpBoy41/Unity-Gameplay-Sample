@@ -29,42 +29,38 @@ public class Inventory : QuickMenu
         Index = 0;
         UpdateSelectedSlotIndex();
     }
+
     public override void Close()
     {
         isScreenOpened = false;
         inventoryScreen.SetActive(false);
     }
+
     public override void MoveIndex(Vector2 NavigationInput)
     {
-        if (Time.time - lastInputTime > inputDelay)
+        if (Time.time - lastInputTime <= inputDelay)
+            return;
+
+        float threshold = 0.5f;
+
+        if (NavigationInput.magnitude < threshold)
+            return;
+
+        int movement;
+
+        if (Mathf.Abs(NavigationInput.x) >= Mathf.Abs(NavigationInput.y))
         {
-            int horizontalMovement = 0;
-            int verticalMovement = 0;
-
-            // Utilisation d'un seuil personnalisé
-            float threshold = 0.3f;
-
-            // Si la valeur est plus grande que le seuil, on considère le mouvement comme 1, sinon 0
-            horizontalMovement = (Mathf.Abs(NavigationInput.x) > threshold) ? (int)Mathf.Sign(NavigationInput.x) : 0;
-            verticalMovement = (Mathf.Abs(NavigationInput.y) > threshold) ? (int)Mathf.Sign(NavigationInput.y) : 0;
-
-            int movement = horizontalMovement + (verticalMovement * 3);
-
-            for (int i = 0; i < Slots.Length; i++)
-            {
-                if (Index == i)
-                {
-                    int newIndex = (i + movement) % Slots.Length;
-                    Index = newIndex;
-                    if (Index < 0)
-                    {
-                        Index += Slots.Length;
-                    }
-                    break;
-                }
-            }
-            lastInputTime = Time.time;
+            movement = (int)Mathf.Sign(NavigationInput.x);
         }
+        else
+        {
+            movement = (int)Mathf.Sign(NavigationInput.y) * 3;
+        }
+
+        Index = (Index + movement + Slots.Length) % Slots.Length;
+
+        lastInputTime = Time.time;
+
         UpdateSelectedSlotIndex();
     }
 

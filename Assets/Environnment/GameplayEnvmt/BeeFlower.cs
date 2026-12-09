@@ -44,7 +44,10 @@ public class BeeFlower : MonoBehaviour
     public void OnBeeLanded()
     {
         isThereABeeOnFlower = true;
-        StartCoroutine(PF.CatchBee());
+        if(PF != null)
+        {
+            StartCoroutine(PF.CatchBee());
+        }
     }
 
     public void ReleaseReservation(Bee bee)
