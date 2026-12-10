@@ -10,64 +10,94 @@ public class WindZone : MonoBehaviour
     [SerializeField] private float gustVelocity = -60f;
     [SerializeField] private float normalDuration = 5f;
     [SerializeField] private float gustDuration = 3f;
+
     [Header("Gravity Override")]
     [SerializeField] private bool overrideGravity = false;
     [SerializeField] private float gravityMultiplier = 0.5f;
     [SerializeField] private float gravityRecoveryDuration = 0.5f;
+
     [Header("Debug")]
     [SerializeField] private float timer;
     [SerializeField] private bool isGusting;
 
+    [Header("Particles")]
+    [SerializeField] private ParticleSystem snowParticles;
+    [SerializeField] private float normalParticleSpeed = -45f;
+    [SerializeField] private float gustParticleSpeed = -65f;
+    [SerializeField] private float particleAcceleration = 20f;
+
+    [Header("Blizzard")]
+    [SerializeField] private BlizzardController blizzardController;
+
+    private float currentParticleSpeed = -45f;
 
     private PlayerScript player;
 
     private void Update()
     {
-        if (!enableGusts)
+        UpdateParticles();
+
+        if (!enableGusts || player == null)
             return;
 
         timer += Time.deltaTime;
 
-        float duration = isGusting ? gustDuration : normalDuration;
+        float duration = isGusting
+            ? gustDuration
+            : normalDuration;
 
         if (timer >= duration)
         {
             timer = 0f;
             isGusting = !isGusting;
 
-            if (player != null)
-            {
-                ApplyWind();
-            }
+            ApplyWind();
         }
     }
 
     private Vector2 GetCurrentWindVelocity()
     {
-        float velocity = enableGusts && isGusting ? gustVelocity : windVelocity;
+        float velocity = enableGusts && isGusting
+            ? gustVelocity
+            : windVelocity;
 
         return (Vector2)transform.right * velocity;
     }
-
     private void OnTriggerEnter2D(Collider2D other)
     {
-        PlayerScript enteringPlayer = other.GetComponentInParent<PlayerScript>();
+        Debug.Log("WindZone : entrée de " + other.name);
 
-        if (enteringPlayer == null)
+        PlayerScript enteringPlayer =
+            other.GetComponentInParent<PlayerScript>();
+
+        Debug.Log("Player détecté : " + enteringPlayer);
+        Debug.Log("BlizzardController : " + blizzardController);
+
+        if (enteringPlayer == null || enteringPlayer == player)
             return;
 
-        player = enteringPlayer; 
+        player = enteringPlayer;
+
+        timer = 0f;
+        isGusting = false;
+
+        if (blizzardController != null)
+            blizzardController.StartFollowing();
+
         ApplyWind();
 
         if (overrideGravity)
         {
-            player.Movement.gravity.OverrideGravity(gravityMultiplier);
+            player.Movement.gravity.OverrideGravity(
+                gravityMultiplier
+            );
         }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        PlayerScript exitingPlayer = other.GetComponentInParent<PlayerScript>();
+        PlayerScript exitingPlayer =
+            other.GetComponentInParent<PlayerScript>();
 
         if (exitingPlayer != null && exitingPlayer == player)
         {
@@ -75,12 +105,21 @@ public class WindZone : MonoBehaviour
 
             if (overrideGravity)
             {
-                player.Movement.gravity.ReleaseGravityOverride(gravityRecoveryDuration);
+                player.Movement.gravity.ReleaseGravityOverride(
+                    gravityRecoveryDuration
+                );
             }
+
+            if (blizzardController != null)
+                blizzardController.StopFollowing();
+
+            timer = 0f;
+            isGusting = false;
 
             player = null;
         }
     }
+
     private void ApplyWind()
     {
         float surfaceY = 0f;
@@ -90,6 +129,29 @@ public class WindZone : MonoBehaviour
             surfaceY = GetComponent<Collider2D>().bounds.max.y;
         }
 
-        player.Wind.SetWind(GetCurrentWindVelocity(), overrideGravity, surfaceY);
+        player.Wind.SetWind(
+            GetCurrentWindVelocity(),
+            overrideGravity,
+            surfaceY
+        );
+    }
+
+    private void UpdateParticles()
+    {
+        if (snowParticles == null)
+            return;
+
+        float targetSpeed = isGusting
+            ? gustParticleSpeed
+            : normalParticleSpeed;
+
+        currentParticleSpeed = Mathf.MoveTowards(
+            currentParticleSpeed,
+            targetSpeed,
+            particleAcceleration * Time.deltaTime
+        );
+
+        var velocity = snowParticles.velocityOverLifetime;
+        velocity.x = currentParticleSpeed;
     }
 }

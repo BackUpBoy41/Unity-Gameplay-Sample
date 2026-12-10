@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bef5b20e541687847a7724bf528f0ce4, type: 3}
   m_Name: StoneData
   m_EditorClassIdentifier: 
-  <ItemPic>k__BackingField: {fileID: 21300000, guid: 45dc5d4e5137669469ed1fc52e9343ee, type: 3}
+  <ItemPic>k__BackingField: {fileID: 21300000, guid: bde8116e1921b534fb19876a54b9cc99, type: 3}
   <ItemPrefab>k__BackingField: {fileID: 5052878391550505041, guid: 8a1ce0f1a52882b4d9ed83e1f719ca4c, type: 3}
   <Weight>k__BackingField: 1

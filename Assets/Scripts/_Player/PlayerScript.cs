@@ -72,7 +72,7 @@ public class PlayerScript : MonoBehaviour
         if (Input.InteractInputPressed && Radar.InteractableRadar.nearestInteractable == null)
         {
             Input.UseInteractInput();
-            Debug.Log("il n'y a pas d'interactable");
+            //Debug.Log("il n'y a pas d'interactable");
             return;
 
         }
