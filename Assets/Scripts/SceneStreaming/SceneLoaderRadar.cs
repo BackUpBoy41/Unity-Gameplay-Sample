@@ -10,34 +10,60 @@ public class SceneLoaderRadar : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        scenesToLoad = collision.GetComponent<SceneMarkScript>()?.scenesToLoad;
-        scenesToUnload = collision.GetComponent<SceneMarkScript>()?.scenesToUnload;
-
         if (collision.CompareTag("SceneMark"))
         {
-            // Charger les scènes additivement
-            if (scenesToLoad != null)
-            {
-                foreach (string sceneName in scenesToLoad)
-                {
-                    if (!SceneManager.GetSceneByName(sceneName).isLoaded)
-                    {
-                        SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
-                    }
-                }
-            }
+            Debug.Log(collision.name);
+            SceneMarkScript sceneMark = collision.GetComponent<SceneMarkScript>();
 
-            // Décharger les scènes
-            if (scenesToUnload != null)
+            if (sceneMark != null)
             {
-                foreach (string sceneName in scenesToUnload)
+                scenesToLoad = sceneMark.scenesToLoad;
+                scenesToUnload = sceneMark.scenesToUnload;
+
+                StartCoroutine(UpdateScenes(scenesToLoad, scenesToUnload));
+            }
+        }
+    }
+
+    public IEnumerator UpdateScenes(string[] toLoad, string[] toUnload)
+    {
+        if (toLoad != null)
+        {
+            foreach (string sceneName in toLoad)
+            {
+                if (!SceneManager.GetSceneByName(sceneName).isLoaded)
                 {
-                    if (SceneManager.GetSceneByName(sceneName).isLoaded)
-                    {
-                        SceneManager.UnloadSceneAsync(sceneName);
-                    }
+                    yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
                 }
             }
         }
+
+        if (toUnload != null)
+        {
+            foreach (string sceneName in toUnload)
+            {
+                if (SceneManager.GetSceneByName(sceneName).isLoaded)
+                {
+                    yield return SceneManager.UnloadSceneAsync(sceneName);
+                }
+            }
+        }
+    }
+
+    public IEnumerator ResetScenes()
+    {
+        List<string> toUnload = new List<string>();
+
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+        {
+            Scene scene = SceneManager.GetSceneAt(i);
+
+            if (scene.name != "InGame" && scene.name != "StartingZone")
+            {
+                toUnload.Add(scene.name);
+            }
+        }
+
+        yield return UpdateScenes(new string[] { "StartingZone" }, toUnload.ToArray());
     }
 }

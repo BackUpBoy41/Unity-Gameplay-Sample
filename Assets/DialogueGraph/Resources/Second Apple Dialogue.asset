@@ -19,30 +19,30 @@ MonoBehaviour:
     OutputPorts:
     - Choice 1
     Position: {x: 77, y: 97}
-  - DialogueNodeTitle: Dialogue Node 3
-    GUID: 0cb69e78-b1e7-4b2b-b68f-82c0958b6337
-    DialogueText: "On te l'a fait pas \xE0 toi \xE0 ce que je vois. "
-    OutputPorts:
-    - Choice 1
-    Position: {x: 539, y: 97}
-  - DialogueNodeTitle: Dialogue Node 4
-    GUID: 07a87b30-6ca4-4c19-b4fe-1787783a8fe4
-    DialogueText: "Tu me rappelles moi dans mes jeunes ann\xE9es"
-    OutputPorts:
-    - Choice 1
-    Position: {x: 807, y: 97}
   - DialogueNodeTitle: Dialogue Node 2
     GUID: 2a632d33-f9c5-4da4-97eb-e26c7b4a049c
     DialogueText: "Une deuxi\xE8me pomme !?"
     OutputPorts:
     - Choice 1
-    Position: {x: 304, y: 97}
+    Position: {x: 270, y: 97}
   - DialogueNodeTitle: Dialogue Node 5
     GUID: ef7b19b9-e9a1-4add-8b32-8d786c782b21
     DialogueText: "Un vrai dur \xE0 cuire "
     OutputPorts:
     - Choice 1
-    Position: {x: 1095, y: 97}
+    Position: {x: 979, y: 97}
+  - DialogueNodeTitle: Dialogue Node 3
+    GUID: 0cb69e78-b1e7-4b2b-b68f-82c0958b6337
+    DialogueText: "On ne te l'a fait pas \xE0 toi, \xE0 ce que je vois. "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 462, y: 97}
+  - DialogueNodeTitle: Dialogue Node 4
+    GUID: 07a87b30-6ca4-4c19-b4fe-1787783a8fe4
+    DialogueText: "Tu me rappelles moi, en plus jeune jeunes ann\xE9es"
+    OutputPorts:
+    - Choice 1
+    Position: {x: 703, y: 97}
   LinkDatas:
   - BaseNodeGUID: 0ad27fd8-7735-4f80-b35b-545aa6604ec3
     PortName: Choice 1

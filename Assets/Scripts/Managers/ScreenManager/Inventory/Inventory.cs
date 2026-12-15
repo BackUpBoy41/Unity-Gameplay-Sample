@@ -16,6 +16,8 @@ public class Inventory : QuickMenu
     private float lastInputTime = 0;
     [SerializeField] private float XOffset;
     [SerializeField] private float YOffset;
+    [SerializeField] private QuestManager questManager;
+
     public void Awake()
     {
         Index = 0;
@@ -89,26 +91,42 @@ public class Inventory : QuickMenu
                 Slots[i].SlotItemRenderer.sprite = item.Data.ItemPic;
                 Slots[i].SlotItemRenderer.enabled = true;
 
+                if (item is Apple && !string.IsNullOrEmpty(item.GUID))
+                {
+                    questManager.RegisterCollectedApple(item.GUID);
+                    Debug.Log($"Pomme enregistrée : {item.GUID}");
+                }
+
                 Destroy(go);
                 return;
             }
         }
 
         Debug.Log("L'inventaire est plein");
-    }
 
+    }
     public void DropSelectedItem(Vector3 position)
     {
         InventorySlot slot = Slots[Index];
 
         if (slot.currentSlotItem == null)
+        {
             return;
+        }
+
+        Item item = slot.currentSlotItem.GetComponent<Item>();
+        if (item is Apple)
+        {
+            return;
+        }
 
         Instantiate(slot.currentSlotItem, position, Quaternion.identity);
 
         RemoveItem(slot);
-    }
 
+        Index = (Index + 1) % Slots.Length;
+        UpdateSelectedSlotIndex();
+    }
     public int CountItems(ItemData itemData)
     {
         int count = 0;

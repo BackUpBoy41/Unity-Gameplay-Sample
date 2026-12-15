@@ -11,11 +11,11 @@ public class DialogueReader : MonoBehaviour
     {
         PlayDialogue(Dialogue);
     }
+
     public void PlayDialogue(Dialogue dialogue)
     {
         if (!dialogueManager.hasDialogueStarted)
         {
-            dialogueManager.hasDialogueStarted = true;
             dialogueManager.StartDialogue(dialogue);
         }
         else if (dialogueManager.IsWaitingForChoice)

@@ -51,6 +51,15 @@ public class GameEvent : ScriptableObject
             listeners[i].OnEventRaisedWithVector3(position);
         }
     }
+    public void RaiseWithString(string value)
+    {
+        for (int i = 0; i < listeners.Count; i++)
+        {
+            listeners[i].OnEventRaisedWithString(value);
+        }
+    }
+
+
     public void RegisterListeners(GameEventListener listener)
     {
         if (!listeners.Contains(listener))
@@ -65,5 +74,6 @@ public class GameEvent : ScriptableObject
             listeners.Remove(listener);
         }
     }
+
 
 }

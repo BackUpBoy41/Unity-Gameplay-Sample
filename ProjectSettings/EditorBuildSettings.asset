@@ -9,15 +9,24 @@ EditorBuildSettings:
     path: Assets/Scenes/InGame.unity
     guid: 2cda990e2423bbf4892e6590ba056729
   - enabled: 1
-    path: Assets/Scenes/Zone-1_0.unity
+    path: Assets/Scenes/Zone_X-1_Y0.unity
     guid: d32c102bb0b27094a9233e3c7b54d2d7
   - enabled: 1
-    path: Assets/Scenes/Zone1-0.unity
+    path: Assets/Scenes/Zone_X1_Y0.unity
     guid: 6d4bf2b7629e73c468f3cf2d56ef6082
   - enabled: 1
     path: Assets/Scenes/StartingZone.unity
     guid: 421b25adb4137784d888ac6b0a99e472
   - enabled: 1
-    path: Assets/Scenes/Zone-2_0.unity
+    path: Assets/Scenes/Zone_X-2_Y0.unity
     guid: b56a34db7d86bf842bf34af3e010e1d9
+  - enabled: 1
+    path: Assets/Scenes/Zone_X-1_Y1.unity
+    guid: 236dde1fb2f60a04eabb2abbde472376
+  - enabled: 1
+    path: Assets/Scenes/Zone_X-2_Y1.unity
+    guid: 007b459e86824914cbaba3b98db7a23f
+  - enabled: 1
+    path: Assets/Scenes/Zone_X1_Y-1.unity
+    guid: 8edbc39eb0f0fac41aca4fb5c1d0601b
   m_configObjects: {}

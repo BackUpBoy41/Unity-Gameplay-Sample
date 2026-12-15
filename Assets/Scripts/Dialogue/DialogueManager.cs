@@ -10,12 +10,12 @@ public class DialogueManager : MonoBehaviour
     public bool hasDialogueStarted = false;
     [SerializeField] private GameEvent dialogueStarted;
     [SerializeField] private GameEvent dialogueEnded;
-    public bool IsWaitingForChoice =>
-   hasDialogueStarted &&
-   currentDialogue.LinkDatas.Count(link =>
-       link.BaseNodeGUID == currentNode.GUID) > 1;
+    public bool IsWaitingForChoice => hasDialogueStarted && currentDialogue.LinkDatas.Count(link => link.BaseNodeGUID == currentNode.GUID) > 1;
+
     public void StartDialogue(Dialogue dialogue)
     {
+        hasDialogueStarted = true;
+
         DialogueScreen.ShowUp();
 
         currentDialogue = dialogue;
@@ -25,6 +25,7 @@ public class DialogueManager : MonoBehaviour
 
         dialogueStarted?.Raise();
     }
+
     public void NextDialogue(int choiceNumber = 1)
     {
         if (!hasDialogueStarted)

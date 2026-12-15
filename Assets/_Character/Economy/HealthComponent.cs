@@ -2,29 +2,55 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Events;
+
 public class HealthComponent : MonoBehaviour, IKillable
 {
     [SerializeField] protected int currentHealth;
-    [SerializeField] private GameEvent PlayerHealthChanged;
-    public Flash flash;  //flash est là pour les DamageableTypes, ne pas l'enlever
-  
+    [SerializeField] protected int maxHealth;
+    [SerializeField] private GameEvent HealthChanged;
+    [SerializeField] private DeathStrategy deathStrategy;
+
+    public Flash flash;
+
+    private bool isDead;
+
     private void Update()
     {
-        if (currentHealth <= 0)
+        if (currentHealth <= 0 && !isDead)
         {
             Die();
         }
     }
 
-
     public virtual void TakeDamage(int attackDamage)
     {
+        if (isDead)
+        {
+            return;
+        }
+
         currentHealth -= attackDamage;
-        PlayerHealthChanged?.RaiseWithInt(currentHealth);
+        if (HealthChanged != null)
+        {
+            HealthChanged?.RaiseWithInt(currentHealth);
+        }
     }
+
     public virtual void Die()
     {
-        Destroy(this.transform.root.gameObject);
+        if (isDead)
+        {
+            return;
+        }
+
+        isDead = true;
+        deathStrategy.Execute();
+    }
+
+    public virtual void ResetHealth()
+    {
+        currentHealth = maxHealth;
+        isDead = false;
+        HealthChanged?.RaiseWithInt(currentHealth);
     }
 }

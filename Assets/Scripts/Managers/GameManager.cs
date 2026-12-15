@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -19,15 +21,43 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float dropDistance = 2f;
 
     [SerializeField] private DialogueManager dialogueManager;
+    [SerializeField] private Dialogue introductionDialogue;
+    [SerializeField] private Dialogue deathDialogue;
     private bool hasNavigatedDialogue;
+
+
+    public bool IsRespawning { get; private set; }
+    [SerializeField] private Transform spawnPoint;
+
+    private bool hasNavigatedPause;
+
     private void Update()
     {
-        if (dialogueManager.hasDialogueStarted)
+        if (IsRespawning)
         {
-            CheckForNavigateInDialogue();
+            return;
+        }
+        if (SM.isPauseMenuOpen)
+        {
+            CheckForNavigateInPause();
+            CheckForValidateInPause();
+            return;
+        }
+        CheckForTogglePauseInput();
+
+        if (SM.isPauseMenuOpen)
+        {
+            CheckForNavigateInPause();
             return;
         }
 
+        hasNavigatedPause = false;
+        if (dialogueManager.hasDialogueStarted)
+        {
+            CheckForNavigateInDialogue();
+            CheckForValidateInDialogue();
+            return;
+        }
         hasNavigatedDialogue = false;
 
         CheckForToggleInventoryInput();
@@ -35,6 +65,7 @@ public class GameManager : MonoBehaviour
         CheckForNavigateInInventory();
         CheckForDropInput();
     }
+
     private void CheckForNavigateInInventory()
     {
         if (SM.IsInventoryOpen)
@@ -86,6 +117,16 @@ public class GameManager : MonoBehaviour
         // les problèmes d'annulation d'input lors du changement d'ActionMap.
     }
 
+    private void CheckForTogglePauseInput()
+    {
+        if (Input.PauseInputPressed != SM.isPauseMenuOpen)
+        {
+            Time.timeScale = SM.isPauseMenuOpen ? 1f : 0f;
+            SM.TogglePauseMenu();
+            Input.playerInput.SwitchCurrentActionMap(SM.isPauseMenuOpen ? "Inventory" : "Gameplay");
+        }
+    }
+
     private void CheckForDropInput()
     {
         if (!Input.DropInputPressed)
@@ -128,5 +169,148 @@ public class GameManager : MonoBehaviour
         dialogueManager.DialogueScreen.MoveChoiceIndex(direction);
 
         hasNavigatedDialogue = true;
+    }
+
+    public void RespawnPlayer()
+    {
+        if (!IsRespawning)
+        {
+            StartCoroutine(RespawnCoroutine(true));
+        }
+    }
+
+    private IEnumerator RespawnCoroutine(bool hasDied)
+    {
+        IsRespawning = true;
+
+        player.PausePlayer();
+
+        Input.playerInput.DeactivateInput();
+
+        player.Movement.RB.simulated = false;
+
+        if (!SceneManager.GetSceneByName("StartingZone").isLoaded)
+        {
+            yield return SceneManager.LoadSceneAsync("StartingZone", LoadSceneMode.Additive);
+        }
+
+
+        if (spawnPoint == null)
+        {
+            Debug.LogError("SpawnPoint introuvable.");
+            player.Movement.RB.simulated = true;
+            player.ResumePlayer();
+            Input.playerInput.ActivateInput();
+            IsRespawning = false;
+            yield break;
+        }
+
+        player.transform.position = spawnPoint.transform.position;
+
+        for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+        {
+            Scene scene = SceneManager.GetSceneAt(i);
+
+            if (scene.name != "InGame" && scene.name != "StartingZone")
+            {
+                yield return SceneManager.UnloadSceneAsync(scene);
+            }
+        }
+
+        player.ResumePlayer();
+        player.ResetPlayer();
+
+        player.Movement.RB.simulated = true;
+
+        Input.playerInput.ActivateInput();
+        Input.playerInput.SwitchCurrentActionMap("Gameplay");
+
+        IsRespawning = false;
+        if (hasDied)
+        {
+            dialogueManager.StartDialogue(deathDialogue);
+        }
+    }
+
+    public void ResumeGame()
+    {
+        if (SM.isPauseMenuOpen)
+        {
+            SM.TogglePauseMenu();
+        }
+
+        Input.ResetPauseInput();
+        Time.timeScale = 1f;
+        Input.playerInput.SwitchCurrentActionMap("Gameplay");
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("InGame", LoadSceneMode.Single);
+        SceneManager.LoadSceneAsync("StartingZone", LoadSceneMode.Additive);
+    }
+
+    public void ReturnToSpawn()
+    {
+        ResumeGame();
+
+        if (!IsRespawning)
+        {
+            StartCoroutine(RespawnCoroutine(false));
+        }
+    }
+
+    private void CheckForNavigateInPause()
+    {
+        float verticalInput = Input.RMoveInput.y;
+
+        if (Mathf.Abs(verticalInput) < 0.5f)
+        {
+            hasNavigatedPause = false;
+            return;
+        }
+
+        if (hasNavigatedPause)
+        {
+            return;
+        }
+
+        int direction = verticalInput > 0 ? -1 : 1;
+
+        SM.NavigatePauseMenu(direction);
+
+        hasNavigatedPause = true;
+    }
+    private void CheckForValidateInPause()
+    {
+        if (Input.DropInputPressed)
+        {
+            Input.UseDropInput();
+            SM.ValidatePauseSelection();
+        }
+    }
+    private IEnumerator Start()
+    {
+        yield return null;
+        dialogueManager.StartDialogue(introductionDialogue);
+    }
+    private void CheckForValidateInDialogue()
+    {
+        if (!Input.InteractInputPressed)
+        {
+            return;
+        }
+
+        Input.UseInteractInput();
+
+        if (dialogueManager.IsWaitingForChoice)
+        {
+            dialogueManager.DialogueScreen.ConfirmChoice();
+        }
+        else
+        {
+            dialogueManager.NextDialogue();
+        }
     }
 }

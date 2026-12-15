@@ -98,4 +98,14 @@ public class PoisonDamageable : DamageableType, IHitable
         }
             
     }
+    public void ResetPoison()
+    {
+        StopAllCoroutines();
+
+        isPoisoned = false;
+        poisonStackCounter = 0;
+        isCoroutineRunning = false;
+
+        PoisonStackChanged.RaiseWithInt(0);
+    }
 }

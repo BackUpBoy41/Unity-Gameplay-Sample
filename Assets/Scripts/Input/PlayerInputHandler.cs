@@ -17,7 +17,12 @@ public class PlayerInputHandler : MonoBehaviour
     public bool ToolInventoryInputPressed;
     public bool DropInputPressed { get; private set; }
     public bool CrouchInputPressed { get; private set; }
+    public bool PauseInputPressed { get; private set; }
+    [SerializeField] private GameEvent controlSchemeChanged;
+    private string previousControlScheme;
+
     private ButtonControl toolInventoryButton;
+    
 
     private void Start()
     {
@@ -27,6 +32,7 @@ public class PlayerInputHandler : MonoBehaviour
     private void Update()
     {
         CheckForInventoryInputReleased();
+        CheckForControlSchemeChanged();
     }
 
 
@@ -130,5 +136,41 @@ public class PlayerInputHandler : MonoBehaviour
 
         if (context.canceled)
             CrouchInputPressed = false;
+    }
+    public void OnPauseInput(InputAction.CallbackContext context)
+    {
+        Debug.Log("pause input");
+        if (context.started)
+        {
+            PauseInputPressed = !PauseInputPressed;
+        }
+    }
+    public void ResetPauseInput()
+    {
+        PauseInputPressed = false;
+    }
+    private void CheckForControlSchemeChanged()
+    {
+        string currentControlScheme = playerInput.currentControlScheme;
+
+        if (currentControlScheme != previousControlScheme)
+        {
+            previousControlScheme = currentControlScheme;
+            controlSchemeChanged.RaiseWithString(currentControlScheme);
+        }
+    }
+
+    public void ResetInputs()
+    {
+        LMoveInput = Vector2.zero;
+        RMoveInput = Vector2.zero;
+        JumpInputPressed = false;
+        ToolInputPressed = false;
+        InteractInputPressed = false;
+        InventoryInputPressed = false;
+        ToolInventoryInputPressed = false;
+        DropInputPressed = false;
+        CrouchInputPressed = false;
+        toolInventoryButton = null;
     }
 }

@@ -8,9 +8,15 @@ public class BlizzardController : MonoBehaviour
 {
     [SerializeField] private Transform blizzardSnow;
 
+    private Vector3 initialPosition;
     private Transform cameraTransform;
     private bool isFollowing;
     private float horizontalOffset;
+
+    private void Awake()
+    {
+        initialPosition = blizzardSnow.position;
+    }
 
     public void StartFollowing()
     {

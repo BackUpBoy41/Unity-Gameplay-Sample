@@ -15,13 +15,13 @@ MonoBehaviour:
   NodeDatas:
   - DialogueNodeTitle: Dialogue Node 1
     GUID: 23932f31-5a1d-4230-82d7-b961959ac93e
-    DialogueText: "La Cinqui\xE8me Pomme !! "
+    DialogueText: "La cinqui\xE8me Pomme !! "
     OutputPorts:
     - Choice 1
     Position: {x: 153, y: 118}
   - DialogueNodeTitle: Dialogue Node 2
     GUID: 00203459-4769-4347-a369-ca3929186283
-    DialogueText: "Tu l'as trouv\xE9 !!! "
+    DialogueText: "Tu l'as trouv\xE9e !!! "
     OutputPorts:
     - Choice 1
     Position: {x: 353, y: 118}
@@ -43,12 +43,6 @@ MonoBehaviour:
     OutputPorts:
     - Choice 1
     Position: {x: 1178, y: 118}
-  - DialogueNodeTitle: Dialogue Node 6
-    GUID: c7755440-70e4-446e-956d-773ac0dbce29
-    DialogueText: Le lien....
-    OutputPorts:
-    - Choice 1
-    Position: {x: 1717, y: 160}
   - DialogueNodeTitle: Dialogue Node 7
     GUID: c1f4d1bc-2304-4d60-8a9c-41c6f97daad8
     DialogueText: 'Tu m''as nourri. '
@@ -61,54 +55,60 @@ MonoBehaviour:
     OutputPorts:
     - Choice 1
     Position: {x: 1542, y: 118}
-  - DialogueNodeTitle: Dialogue Node 9
-    GUID: 3068d47f-82c1-40a3-b330-e03739957f89
-    DialogueText: "Le lien sacr\xE9.... "
-    OutputPorts:
-    - Choice 1
-    Position: {x: 1917, y: 160}
-  - DialogueNodeTitle: Dialogue Node 10
-    GUID: b2df780c-50c3-4a02-afa3-d0c99e2937b3
-    DialogueText: Je crois que je peux maintenant te l'offrir.
-    OutputPorts:
-    - Choice 1
-    Position: {x: 2170, y: 148}
-  - DialogueNodeTitle: Dialogue Node 13
-    GUID: 41d3fc59-63ea-466a-a2c7-3d718bf8bc47
-    DialogueText: "je te fais Cadeau.... du lien sacr\xE9 !! De mon amiti\xE9 !!! "
-    OutputPorts:
-    - Choice 1
-    Position: {x: 2983, y: 124}
   - DialogueNodeTitle: Dialogue Node 14
-    GUID: 64fd6bcf-d07d-4259-aff9-d617a3ce2ea6
-    DialogueText: On est maintenant ami
-    OutputPorts:
-    - Choice 1
-    Position: {x: 3302, y: 124}
-  - DialogueNodeTitle: Dialogue Node 15
-    GUID: a28284aa-5522-4cb0-8c59-32def6554db0
-    DialogueText: Tadaaa !!!!
-    OutputPorts:
-    - Choice 1
-    Position: {x: 3544, y: 124}
-  - DialogueNodeTitle: Dialogue Node 16
     GUID: 0d99c2bf-afcc-4a9b-bf0b-1c6bca84d218
     DialogueText: Je le sens.
     OutputPorts:
     - Choice 1
     Position: {x: 1367, y: 118}
-  - DialogueNodeTitle: Dialogue Node 12
-    GUID: 70d66b2f-a8fb-43a6-ae7a-1e8de86de6bc
-    DialogueText: 'Le voici. '
+  - DialogueNodeTitle: Dialogue Node 6
+    GUID: c7755440-70e4-446e-956d-773ac0dbce29
+    DialogueText: Le lien....
     OutputPorts:
     - Choice 1
-    Position: {x: 2761, y: 95}
-  - DialogueNodeTitle: Dialogue Node 11
+    Position: {x: 1742, y: 118}
+  - DialogueNodeTitle: Dialogue Node 9
+    GUID: 3068d47f-82c1-40a3-b330-e03739957f89
+    DialogueText: "Le lien sacr\xE9.... "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 1935, y: 124}
+  - DialogueNodeTitle: Dialogue Node 10
+    GUID: b2df780c-50c3-4a02-afa3-d0c99e2937b3
+    DialogueText: Je crois que je peux maintenant te l'offrir.
+    OutputPorts:
+    - Choice 1
+    Position: {x: 2131, y: 124}
+  - DialogueNodeTitle: Dialogue Node 16
     GUID: 445eba95-c2a7-4b8b-9e36-400b4f63434c
     DialogueText: Je t'avais promis un cadeau.
     OutputPorts:
     - Choice 1
-    Position: {x: 2542, y: 124}
+    Position: {x: 2389, y: 124}
+  - DialogueNodeTitle: Dialogue Node 15
+    GUID: 70d66b2f-a8fb-43a6-ae7a-1e8de86de6bc
+    DialogueText: 'Le voici. '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 2593, y: 124}
+  - DialogueNodeTitle: Dialogue Node 11
+    GUID: 41d3fc59-63ea-466a-a2c7-3d718bf8bc47
+    DialogueText: "je te fais cadeau.... du lien sacr\xE9 !! De mon amiti\xE9 !!! "
+    OutputPorts:
+    - Choice 1
+    Position: {x: 2780, y: 124}
+  - DialogueNodeTitle: Dialogue Node 12
+    GUID: 64fd6bcf-d07d-4259-aff9-d617a3ce2ea6
+    DialogueText: On est maintenant ami
+    OutputPorts:
+    - Choice 1
+    Position: {x: 3092, y: 124}
+  - DialogueNodeTitle: Dialogue Node 13
+    GUID: a28284aa-5522-4cb0-8c59-32def6554db0
+    DialogueText: Tadaaa !!!!
+    OutputPorts:
+    - Choice 1
+    Position: {x: 3279, y: 124}
   LinkDatas:
   - BaseNodeGUID: 23932f31-5a1d-4230-82d7-b961959ac93e
     PortName: Choice 1

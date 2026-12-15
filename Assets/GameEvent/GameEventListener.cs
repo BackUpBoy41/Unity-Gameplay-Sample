@@ -16,6 +16,8 @@ public class GameEventWithGameObject : UnityEvent<GameObject> { }
 public class GameEventWithPlayerScript : UnityEvent<PlayerScript> { }
 [System.Serializable]
 public class GameEventWithVector3 : UnityEvent<Vector3> { }
+[System.Serializable]
+public class GameEventWithString : UnityEvent<string> { }
 
 
 public class GameEventListener : MonoBehaviour
@@ -27,7 +29,7 @@ public class GameEventListener : MonoBehaviour
     public GameEventWithGameObject responseWithGameObject;
     public GameEventWithPlayerScript responseWithPlayerScript;
     public GameEventWithVector3 responseWithVector3;
-
+    public GameEventWithString responseWithString;
 
     private void OnEnable()
     {
@@ -64,5 +66,10 @@ public class GameEventListener : MonoBehaviour
     public void OnEventRaisedWithVector3(Vector3 position)
     {
         responseWithVector3?.Invoke(position);
+    }
+
+    public void OnEventRaisedWithString(string value)
+    {
+        responseWithString?.Invoke(value);
     }
 }

@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 3355067332530642916}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0000013351, y: 0.00000019073, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 20.779758, y: 20.779758, z: 20.779758}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -188,6 +188,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2176328997505756490}
   - component: {fileID: 743567632085558604}
+  - component: {fileID: 2684076384947029306}
   m_Layer: 9
   m_Name: HealthComponent
   m_TagString: Untagged
@@ -224,8 +225,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentHealth: 10
-  PlayerHealthChanged: {fileID: 0}
+  maxHealth: 10
+  HealthChanged: {fileID: 0}
+  deathStrategy: {fileID: 2684076384947029306}
   flash: {fileID: 5589429875451778575}
+--- !u!114 &2684076384947029306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4977286532471379675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbb8e455fa9c4de4f9f228f0e3dc926f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6990244893487119914
 GameObject:
   m_ObjectHideFlags: 0

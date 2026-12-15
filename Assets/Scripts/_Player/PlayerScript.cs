@@ -8,7 +8,7 @@ public class PlayerScript : MonoBehaviour
     [field: SerializeField] public PlayerData Data { get; private set; }
 
     [field: SerializeField] public PlayerInputHandler Input { get; private set; }
-
+    [SerializeField] private DialogueManager dialogueManager;
     public PlayerStateMachine FSM { get; private set; }
 
     public MovementComponent Movement { get; private set; }
@@ -19,8 +19,14 @@ public class PlayerScript : MonoBehaviour
     public LevitationComponent Levitation { get; private set; }
     public WindComponent Wind { get; private set; }
     public HealthComponent Health { get; private set; }
+    public VenumDamageable Venum { get; private set; }
+    public PoisonDamageable Poison { get; private set; }
 
     [field: SerializeField] public GameEvent UseTool { get; private set; }
+
+    [SerializeField] private SceneLoaderRadar sceneLoaderRadar;
+
+    private bool isRespawning;
 
     private void Awake()
     {
@@ -53,6 +59,10 @@ public class PlayerScript : MonoBehaviour
     }
     private void Update()
     {
+        if (isRespawning || Time.timeScale == 0f)
+        {
+            return;
+        }
 
         FSM.currentState.LogicUpdate();
 
@@ -63,12 +73,20 @@ public class PlayerScript : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isRespawning)
+        {
+            return;
+        }
+
         FSM.currentState.PhysicsUpdate();
     }
-
     #region Application Functions
     private void CheckForInteractInput()
     {
+        if (dialogueManager.hasDialogueStarted)
+        {
+            return;
+        }
         if (Input.InteractInputPressed && Radar.InteractableRadar.nearestInteractable == null)
         {
             Input.UseInteractInput();
@@ -95,6 +113,68 @@ public class PlayerScript : MonoBehaviour
         Movement.CanSetVelocity = true;
         Anim.canFlipX = true;
         FSM.canChangeState = true;
+    }
+
+    public void RespawnPlayer()
+    {
+        if (!isRespawning)
+        {
+            StartCoroutine(RespawnCoroutine());
+        }
+    }
+
+    private IEnumerator RespawnCoroutine()
+    {
+        isRespawning = true;
+
+        PausePlayer();
+
+        Movement.RB.simulated = false;
+
+        yield return sceneLoaderRadar.ResetScenes();
+
+        GameObject spawnPoint = GameObject.Find("SpawnPoint");
+
+        if (spawnPoint == null)
+        {
+            Debug.LogError("SpawnPoint introuvable.");
+
+            Movement.RB.simulated = true;
+            ResumePlayer();
+            isRespawning = false;
+
+            yield break;
+        }
+
+        transform.position = spawnPoint.transform.position;
+
+        Movement.RB.velocity = Vector2.zero;
+        Movement.RB.angularVelocity = 0f;
+
+        Levitation.StopLevitation();
+
+        Movement.gravity.SetGravMultiplier(Data.DefaultGrav);
+        Movement.gravity.SetGravity();
+
+        ResumePlayer();
+
+        FSM.ChangeState(FSM.IdleState);
+
+        Movement.RB.simulated = true;
+
+        isRespawning = false;
+    }
+    public void ResetPlayer()
+    {
+        FSM.ChangeState(FSM.IdleState);
+
+        Health.ResetHealth();
+        Levitation.StopLevitation();
+        Wind.ResetWind();
+        Input.ResetInputs();
+
+        Movement.SetVelocityZero();
+        Movement.RB.angularVelocity = 0f;
     }
     #endregion
 }

@@ -13,49 +13,50 @@ MonoBehaviour:
   m_Name: First Apple Dialogue
   m_EditorClassIdentifier: 
   NodeDatas:
-  - DialogueNodeTitle: Dialogue Node 2
+  - DialogueNodeTitle: Dialogue Node 1
     GUID: 72d9c2a1-8f7d-4aa4-a906-92d4583181bc
     DialogueText: Oh !!
     OutputPorts:
     - Choice 1
     Position: {x: 212, y: 171}
-  - DialogueNodeTitle: Dialogue Node 4
+  - DialogueNodeTitle: Dialogue Node 2
     GUID: 63ad762f-9097-479f-b964-69ffad6bd108
     DialogueText: 'Merci c''est gentil. '
     OutputPorts:
     - Choice 1
     Position: {x: 407, y: 171}
-  - DialogueNodeTitle: Dialogue Node 1
+  - DialogueNodeTitle: Dialogue Node 3
     GUID: 46fac5f1-03e0-4fdb-afe6-bf9c22ebf0ac
-    DialogueText: "Les pommes, c'est ce que je pr\xE9f\xE8re dans la vie et toi ? "
+    DialogueText: "Les pommes, c'est ce que je pr\xE9f\xE8re dans la vie, et toi
+      ? "
     OutputPorts:
     - Choice 1
-    Position: {x: 628, y: 171}
-  - DialogueNodeTitle: Dialogue Node 3
+    Position: {x: 596, y: 171}
+  - DialogueNodeTitle: Dialogue Node 4
     GUID: 06581f1e-e8b1-466c-ac78-675e93c13169
     DialogueText: 'hm... ok... '
     OutputPorts:
     - Choice 1
-    Position: {x: 1055, y: 171}
+    Position: {x: 924, y: 171}
   - DialogueNodeTitle: Dialogue Node 5
     GUID: fab91a3b-5a27-4acb-9780-f3c9d5c1bc03
-    DialogueText: "\xE7a ne vaut pas les pommes mais c'est sympa aussi. "
+    DialogueText: "\xC7a ne vaut pas les pommes, mais c'est sympa aussi. "
     OutputPorts:
     - Choice 1
-    Position: {x: 1307, y: 162}
+    Position: {x: 1108, y: 171}
   - DialogueNodeTitle: Dialogue Node 6
     GUID: 2e4c075c-fa29-4b60-a500-5d65d41b96ac
-    DialogueText: "Il y a \xE0 5 autre pommes dans cet endroit "
+    DialogueText: 'Il y a  5 autre pommes dans cet endroit '
     OutputPorts:
     - Choice 1
-    Position: {x: 1654, y: 171}
+    Position: {x: 1421, y: 171}
   - DialogueNodeTitle: Dialogue Node 7
     GUID: 7b45e9ff-e72f-4806-a053-cb9c249a5296
-    DialogueText: 'Rapporte les moi toutes et. je te donnerai... le meilleur cadeau
+    DialogueText: 'Rapporte-les-moi toutes et, je te donnerai... le meilleur cadeau
       qui soit. '
     OutputPorts:
     - Choice 1
-    Position: {x: 1922, y: 171}
+    Position: {x: 1666, y: 171}
   LinkDatas:
   - BaseNodeGUID: 72d9c2a1-8f7d-4aa4-a906-92d4583181bc
     PortName: Choice 1

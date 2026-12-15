@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum QuestState
 {
@@ -18,6 +19,18 @@ public class QuestManager : MonoBehaviour
     [SerializeField] private int requiredApples = 5;
 
     public int RequiredApples => requiredApples;
+
+    private HashSet<string> collectedApples = new HashSet<string>();
+
+    public void RegisterCollectedApple(string guid)
+    {
+        collectedApples.Add(guid);
+    }
+
+    public bool IsAppleCollected(string guid)
+    {
+        return collectedApples.Contains(guid);
+    }
 
     public void StartQuest()
     {

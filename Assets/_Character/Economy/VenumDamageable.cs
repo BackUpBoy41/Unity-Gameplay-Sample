@@ -30,8 +30,6 @@ public class VenumDamageable : DamageableType, IHitable
     }
 
 
-
-
     public override void GetHit(int attackDamage)
     {
         Economy.flash.PlayFlashAnimation(Color.red);
@@ -114,6 +112,20 @@ public class VenumDamageable : DamageableType, IHitable
                 Economy.TakeDamage(1);
             }
         }
+    }
+    public void ResetVenum()
+    {
+        StopAllCoroutines();
+
+        for (int i = 0; i < venumStacks.Length; i++)
+        {
+            venumStacks[i] = false;
+        }
+
+        venumStackCounter = 0;
+        isCoroutineRunning = false;
+
+        venumStackChanged.RaiseWithInt(0);
     }
 
 }

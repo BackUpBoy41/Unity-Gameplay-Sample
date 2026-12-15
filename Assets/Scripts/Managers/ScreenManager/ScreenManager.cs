@@ -9,10 +9,15 @@ public class ScreenManager : MonoBehaviour
     [Header("HUD")]
     [SerializeField] private Screen[] hud;
 
+    [Header("Pause Menu")]
+    [SerializeField] private PauseScreen pauseMenu;
+
     [SerializeField] private GameManagerData gameManagerData;
+
 
     public bool IsInventoryOpen => inventory.isScreenOpened;
     public bool IsToolInventoryOpen => toolInventory.isScreenOpened;
+    public bool isPauseMenuOpen => pauseMenu.isScreenOpened;
 
     #region Quick Menus
 
@@ -30,7 +35,10 @@ public class ScreenManager : MonoBehaviour
     {
         inventory.MoveIndex(input);
     }
-
+    public void NavigatePauseMenu(int direction)
+    {
+        pauseMenu.MoveIndex(direction);
+    }
     #endregion
 
     #region HUD
@@ -53,6 +61,15 @@ public class ScreenManager : MonoBehaviour
 
     #endregion
 
+    #region PauseMenu 
+    //ToT
+    public void TogglePauseMenu()
+    {
+        Debug.Log("le toggle Pause appelé");
+        ToggleScreen(pauseMenu);
+    }
+    #endregion
+
     #region Screen Operations
 
     private void OpenScreen(Screen screen)
@@ -71,6 +88,10 @@ public class ScreenManager : MonoBehaviour
             CloseScreen(screen);
         else
             OpenScreen(screen);
+    }
+    public void ValidatePauseSelection()
+    {
+        pauseMenu.ValidateSelection();
     }
 
     #endregion

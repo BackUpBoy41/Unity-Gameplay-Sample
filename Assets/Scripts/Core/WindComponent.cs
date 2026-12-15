@@ -117,4 +117,13 @@ public class WindComponent : MonoBehaviour
     {
         return movementVelocity + windVelocity.x * multiplier;
     }
+
+    public void ResetWind()
+    {
+        windVelocity = Vector2.zero;
+        targetWindVelocity = Vector2.zero;
+        isInWater = false;
+        waterSurfaceY = 0f;
+    }
+
 }

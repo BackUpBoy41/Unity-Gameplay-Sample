@@ -16,6 +16,26 @@ public abstract class Item : MonoBehaviour, IItem
 
     [SerializeField] private GameEvent OnPickItem;
 
+    [SerializeField] private string guid;
+
+    public string GUID => guid;
+
+    private void OnValidate()
+    {
+#if UNITY_EDITOR
+        if (UnityEditor.EditorUtility.IsPersistent(this) ||
+            UnityEditor.SceneManagement.PrefabStageUtility.GetPrefabStage(gameObject) != null)
+        {
+            return;
+        }
+
+        if (string.IsNullOrEmpty(guid))
+        {
+            guid = System.Guid.NewGuid().ToString();
+        }
+#endif
+    }
+
     public void DisplayAsInteractable()
     {
         Displayer.SetActive(true);

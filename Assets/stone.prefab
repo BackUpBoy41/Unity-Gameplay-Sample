@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 1686288776795984880}
   - component: {fileID: 4018325728153981099}
   - component: {fileID: 1341328445813355053}
+  - component: {fileID: 3573154537282835702}
+  - component: {fileID: 2332916612606565782}
   m_Layer: 7
   m_Name: stone
   m_TagString: Untagged
@@ -29,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.19529355, w: 0.9807449}
   m_LocalPosition: {x: 59.8, y: -7.3, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 2.5, y: 2.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8324555328276857648}
@@ -64,7 +66,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
@@ -86,6 +88,7 @@ MonoBehaviour:
   canInteract: 0
   <Data>k__BackingField: {fileID: 11400000, guid: 359356d8b78d19442a16e9a5641ee61e, type: 2}
   OnPickItem: {fileID: 11400000, guid: 4fb474ad9cfd77b41b9e4761e2edb3b2, type: 2}
+  guid: 
 --- !u!212 &1341328445813355053
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -138,6 +141,67 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &3573154537282835702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5052878391550505041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b7e33d748e9fc4c9e671bf51f5911d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spriteRenderer: {fileID: 8801543407251293607}
+  keyboardSprite: {fileID: 21300000, guid: 31cc1d4e60cb4ef489be8d078d986d90, type: 3}
+  gamepadSprite: {fileID: 21300000, guid: 96688b24700d1d84fbc75f1eb9a023a4, type: 3}
+--- !u!114 &2332916612606565782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5052878391550505041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 909311c8015aaa5449d056f15777fa45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameEvent: {fileID: 11400000, guid: be3dbd44005114747af99565b94601dc, type: 2}
+  response:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithInt:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithRb:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithGameObject:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithPlayerScript:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithVector3:
+    m_PersistentCalls:
+      m_Calls: []
+  responseWithString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3573154537282835702}
+        m_TargetAssemblyTypeName: Displayer, Assembly-CSharp
+        m_MethodName: UpdateSprite
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5409051846784005438
 GameObject:
   m_ObjectHideFlags: 0
@@ -164,13 +228,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5409051846784005438}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0.19046326, w: 0.9816944}
-  m_LocalPosition: {x: 0.827, y: 1.185, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.20278728, w: 0.97922283}
+  m_LocalPosition: {x: 0.81, y: 1.72, z: 0}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8948746212986975165}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 21.96}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 23.4}
 --- !u!212 &8801543407251293607
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -211,7 +275,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -464181149
   m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 96688b24700d1d84fbc75f1eb9a023a4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
