@@ -19,7 +19,12 @@ public class DialogueManager : MonoBehaviour
         DialogueScreen.ShowUp();
 
         currentDialogue = dialogue;
-        currentNode = dialogue.NodeDatas[0];
+        currentNode = dialogue.NodeDatas.FirstOrDefault(node =>
+        !dialogue.LinkDatas.Any(link =>
+        link.TargtetNodeGUID == node.GUID &&
+        dialogue.NodeDatas.Any(source => source.GUID == link.BaseNodeGUID)
+    )
+);
 
         DisplayCurrentNode();
 

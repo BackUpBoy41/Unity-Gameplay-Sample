@@ -27,6 +27,8 @@ public class PlayerInputHandler : MonoBehaviour
     private void Start()
     {
         playerInput.SwitchCurrentActionMap("Gameplay");
+        Debug.Log("Control Scheme : " + playerInput.currentControlScheme);
+        controlSchemeChanged.RaiseWithString(playerInput.currentControlScheme);
 
     }
     private void Update()

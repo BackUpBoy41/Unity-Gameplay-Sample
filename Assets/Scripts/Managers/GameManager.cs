@@ -24,12 +24,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Dialogue introductionDialogue;
     [SerializeField] private Dialogue deathDialogue;
     private bool hasNavigatedDialogue;
-
+    [SerializeField] private BasicNPC NPC;
 
     public bool IsRespawning { get; private set; }
     [SerializeField] private Transform spawnPoint;
 
     private bool hasNavigatedPause;
+
 
     private void Update()
     {
@@ -222,14 +223,16 @@ public class GameManager : MonoBehaviour
 
         player.Movement.RB.simulated = true;
 
+        if (hasDied)
+        {
+            yield return new WaitForSeconds(0.6f);
+            dialogueManager.StartDialogue(deathDialogue);
+        }
+
         Input.playerInput.ActivateInput();
         Input.playerInput.SwitchCurrentActionMap("Gameplay");
 
         IsRespawning = false;
-        if (hasDied)
-        {
-            dialogueManager.StartDialogue(deathDialogue);
-        }
     }
 
     public void ResumeGame()
@@ -238,6 +241,7 @@ public class GameManager : MonoBehaviour
         {
             SM.TogglePauseMenu();
         }
+     
 
         Input.ResetPauseInput();
         Time.timeScale = 1f;
@@ -292,8 +296,8 @@ public class GameManager : MonoBehaviour
     }
     private IEnumerator Start()
     {
-        yield return null;
-        dialogueManager.StartDialogue(introductionDialogue);
+        yield return new WaitForSeconds(0.6f);
+        NPC.Interact();
     }
     private void CheckForValidateInDialogue()
     {

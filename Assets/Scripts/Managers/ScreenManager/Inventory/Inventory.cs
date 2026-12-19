@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static UnityEditor.Progress;
 
 public class Inventory : QuickMenu
@@ -17,7 +18,7 @@ public class Inventory : QuickMenu
     [SerializeField] private float XOffset;
     [SerializeField] private float YOffset;
     [SerializeField] private QuestManager questManager;
-
+    [SerializeField] private ItemPersistenceManager itemPersistenceManager;
     public void Awake()
     {
         Index = 0;
@@ -88,15 +89,14 @@ public class Inventory : QuickMenu
             if (Slots[i].currentSlotItem == null)
             {
                 Slots[i].currentSlotItem = item.Data.ItemPrefab;
+                Slots[i].ItemGUID = item.GUID;
                 Slots[i].SlotItemRenderer.sprite = item.Data.ItemPic;
                 Slots[i].SlotItemRenderer.enabled = true;
 
-                if (item is Apple && !string.IsNullOrEmpty(item.GUID))
+                if (!string.IsNullOrEmpty(item.GUID))
                 {
-                    questManager.RegisterCollectedApple(item.GUID);
-                    Debug.Log($"Pomme enregistrée : {item.GUID}");
+                    itemPersistenceManager.RegisterCollectedItem(item.GUID);
                 }
-
                 Destroy(go);
                 return;
             }
@@ -110,17 +110,10 @@ public class Inventory : QuickMenu
         InventorySlot slot = Slots[Index];
 
         if (slot.currentSlotItem == null)
-        {
             return;
-        }
 
-        Item item = slot.currentSlotItem.GetComponent<Item>();
-        if (item is Apple)
-        {
-            return;
-        }
-
-        Instantiate(slot.currentSlotItem, position, Quaternion.identity);
+        GameObject droppedItem = Instantiate(slot.currentSlotItem, position, Quaternion.identity);SceneManager.MoveGameObjectToScene(droppedItem,SceneManager.GetSceneByName("InGame"));
+        droppedItem.GetComponent<Item>().SetGUID(slot.ItemGUID);
 
         RemoveItem(slot);
 
@@ -152,6 +145,7 @@ public class Inventory : QuickMenu
         slot.currentSlotItem = null;
         slot.SlotItemRenderer.sprite = null;
         slot.SlotItemRenderer.enabled = false;
+        slot.ItemGUID = null;
     }
     public int RemoveItems(ItemData itemData, int quantity)
     {

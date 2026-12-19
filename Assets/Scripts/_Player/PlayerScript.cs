@@ -164,6 +164,7 @@ public class PlayerScript : MonoBehaviour
 
         isRespawning = false;
     }
+
     public void ResetPlayer()
     {
         FSM.ChangeState(FSM.IdleState);

@@ -24,10 +24,16 @@ public class BeeGatherFlowerState : BeeState
         base.Exit();
         bee.BodyCollider.isTrigger = false;
     }
-
     public override void LogicUpdate()
     {
         base.LogicUpdate();
+
+        if (bee.FlyState.TopOfFlower == null)
+        {
+            bee.Health.Die();
+            return;
+        }
+
         bee.transform.position = bee.FlyState.TopOfFlower.position;
     }
 

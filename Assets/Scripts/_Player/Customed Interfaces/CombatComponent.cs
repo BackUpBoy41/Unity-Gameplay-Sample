@@ -42,7 +42,7 @@ public class CombatComponent : MonoBehaviour
         {
             Debug.Log(target);
             MeleeDamageable damageable = target.GetComponentInChildren<MeleeDamageable>();
-            Debug.Log(damageable);
+            //Debug.Log(damageable);
 
             if (damageable != null && hitTargets.Add(damageable))
             {

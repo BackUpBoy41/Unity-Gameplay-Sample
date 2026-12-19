@@ -20,18 +20,6 @@ public class QuestManager : MonoBehaviour
 
     public int RequiredApples => requiredApples;
 
-    private HashSet<string> collectedApples = new HashSet<string>();
-
-    public void RegisterCollectedApple(string guid)
-    {
-        collectedApples.Add(guid);
-    }
-
-    public bool IsAppleCollected(string guid)
-    {
-        return collectedApples.Contains(guid);
-    }
-
     public void StartQuest()
     {
         if (State != QuestState.NotStarted)

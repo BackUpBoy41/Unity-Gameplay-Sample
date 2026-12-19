@@ -65,7 +65,7 @@ public class WindZone : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("WindZone : entrée de " + other.name);
+        //Debug.Log("WindZone : entrée de " + other.name);
 
         PlayerScript enteringPlayer =
             other.GetComponentInParent<PlayerScript>();

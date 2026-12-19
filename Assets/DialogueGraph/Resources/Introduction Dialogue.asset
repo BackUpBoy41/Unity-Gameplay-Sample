@@ -13,47 +13,56 @@ MonoBehaviour:
   m_Name: Introduction Dialogue
   m_EditorClassIdentifier: 
   NodeDatas:
-  - DialogueNodeTitle: Dialogue Node 2
-    GUID: 396f07b9-6b2e-44bd-8fe8-96f5a008838d
-    DialogueText: 'Hey !! Attention !! '
-    OutputPorts:
-    - Choice 1
-    Position: {x: 548, y: 149}
   - DialogueNodeTitle: Dialogue Node 1
-    GUID: f00ad716-49b4-4ac4-b827-579e8781cbc5
-    DialogueText: 'Hoy !! '
-    OutputPorts:
-    - Choice 1
-    Position: {x: 350, y: 149}
-  - DialogueNodeTitle: Dialogue Node 3
     GUID: 987dbd28-1e7d-4693-9f2d-b7476037974f
     DialogueText: "Tu as failli m'\xE9craser avec tes b\xEAtises !! "
     OutputPorts:
     - Choice 1
     Position: {x: 737, y: 149}
-  - DialogueNodeTitle: Dialogue Node 4
+  - DialogueNodeTitle: Dialogue Node 2
     GUID: 68c1cfd4-b007-42f2-82f8-9661f56bac8e
     DialogueText: Bon, allez....
     OutputPorts:
     - Choice 1
     Position: {x: 978, y: 149}
-  - DialogueNodeTitle: Dialogue Node 5
+  - DialogueNodeTitle: Dialogue Node 3
     GUID: aa0409ee-7348-46b8-9d41-d7117df8683c
     DialogueText: Je te pardonne
     OutputPorts:
     - Choice 1
     Position: {x: 1166, y: 149}
-  - DialogueNodeTitle: Dialogue Node 6
+  - DialogueNodeTitle: Dialogue Node 4
     GUID: 7fb737ec-4acb-4f63-b87a-a03c409f6c47
     DialogueText: 'Tiens, tant que tu y es, tu peux m''attraper cette pomme et me
       la donner ? '
     OutputPorts:
     - Choice 1
     Position: {x: 1357, y: 149}
+  - DialogueNodeTitle: Dialogue Node 5
+    GUID: 396f07b9-6b2e-44bd-8fe8-96f5a008838d
+    DialogueText: 'Fais attention !! '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 544, y: 149}
+  - DialogueNodeTitle: Dialogue Node 6
+    GUID: eef3065e-a623-40fe-bc49-816388ef3043
+    DialogueText: 'Sous le dialogue. '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 344, y: 149}
+  - DialogueNodeTitle: Dialogue Node 7
+    GUID: f7df08f2-fe76-47ed-a60d-0e0555bea788
+    DialogueText: 'Hey ! C''est moi ! '
+    OutputPorts:
+    - Choice 1
+    Position: {x: 147, y: 149}
+  - DialogueNodeTitle: Dialogue Node 8
+    GUID: f00ad716-49b4-4ac4-b827-579e8781cbc5
+    DialogueText: 'Hoy !! '
+    OutputPorts:
+    - Choice 1
+    Position: {x: -52, y: 149}
   LinkDatas:
-  - BaseNodeGUID: f00ad716-49b4-4ac4-b827-579e8781cbc5
-    PortName: Choice 1
-    TargtetNodeGUID: 396f07b9-6b2e-44bd-8fe8-96f5a008838d
   - BaseNodeGUID: 396f07b9-6b2e-44bd-8fe8-96f5a008838d
     PortName: Choice 1
     TargtetNodeGUID: 987dbd28-1e7d-4693-9f2d-b7476037974f
@@ -66,3 +75,12 @@ MonoBehaviour:
   - BaseNodeGUID: aa0409ee-7348-46b8-9d41-d7117df8683c
     PortName: Choice 1
     TargtetNodeGUID: 7fb737ec-4acb-4f63-b87a-a03c409f6c47
+  - BaseNodeGUID: f00ad716-49b4-4ac4-b827-579e8781cbc5
+    PortName: Choice 1
+    TargtetNodeGUID: f7df08f2-fe76-47ed-a60d-0e0555bea788
+  - BaseNodeGUID: f7df08f2-fe76-47ed-a60d-0e0555bea788
+    PortName: Choice 1
+    TargtetNodeGUID: eef3065e-a623-40fe-bc49-816388ef3043
+  - BaseNodeGUID: eef3065e-a623-40fe-bc49-816388ef3043
+    PortName: Choice 1
+    TargtetNodeGUID: 396f07b9-6b2e-44bd-8fe8-96f5a008838d

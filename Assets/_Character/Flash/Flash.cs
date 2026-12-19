@@ -20,4 +20,10 @@ public class Flash : MonoBehaviour
         sprite.color = Color.white;
         sprite.material = SpriteMaterial;
     }
+    public void ResetFlash()
+    {
+        StopAllCoroutines();
+        sprite.color = Color.white;
+        sprite.material = SpriteMaterial;
+    }
 }

@@ -65,7 +65,7 @@ public class ScreenManager : MonoBehaviour
     //ToT
     public void TogglePauseMenu()
     {
-        Debug.Log("le toggle Pause appelé");
+        //Debug.Log("le toggle Pause appelé");
         ToggleScreen(pauseMenu);
     }
     #endregion

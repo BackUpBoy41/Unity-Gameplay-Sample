@@ -19,7 +19,10 @@ public abstract class Item : MonoBehaviour, IItem
     [SerializeField] private string guid;
 
     public string GUID => guid;
-
+    public void SetGUID(string value)
+    {
+        guid = value;
+    }
     private void OnValidate()
     {
 #if UNITY_EDITOR

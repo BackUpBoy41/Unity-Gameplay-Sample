@@ -24,19 +24,23 @@ public class BasicNPC : MonoBehaviour, IInteractable
         get => canInteract;
         set => canInteract = value;
     }
+
     public void Interact()
     {
-        if (!dialogueReader.dialogueManager.hasDialogueStarted)
+        if (dialogueReader.dialogueManager.hasDialogueStarted)
         {
-            UpdateCurrentDialogue();
+            return;
         }
 
+        UpdateCurrentDialogue();
         dialogueReader.PlayDialogue(currentDialogue);
     }
+
     public void DisplayAsInteractable()
     {
         Displayer.SetActive(true);
         CanInteract = true;
+       
     }
 
     public void StopDisplayingAsInteractable()

@@ -17,7 +17,7 @@ public class BeeAttackState : BeeState
     public override void Enter()
     {
         base.Enter();
-        Debug.Log(bee.name + " enters AttackState");
+        //Debug.Log(bee.name + " enters AttackState");
     }
 
     public override void Exit()

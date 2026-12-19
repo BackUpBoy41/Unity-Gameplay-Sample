@@ -53,7 +53,7 @@ public class AnimComponent : MonoBehaviour
         }
         else
         {
-            Debug.Log("On ne peut pas FlipX");
+            //Debug.Log("On ne peut pas FlipX");
         }
     }
 

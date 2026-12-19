@@ -97,12 +97,12 @@ public class Bee : MonoBehaviour, INeedTarget
 
     public void FocusAttack(Rigidbody2D target)
     {
-        Debug.Log("FocusAttack target : " + target);
+        //Debug.Log("FocusAttack target : " + target);
         SwarmAttacked?.RaiseWithrb(target);
     }
     public void GetTarget(Rigidbody2D target)
     {
-        Debug.Log("GetTarget target : " + target);
+        //Debug.Log("GetTarget target : " + target);
         currentTarget = target;
     }
     #endregion
