@@ -44,14 +44,14 @@ public class Bee : MonoBehaviour, INeedTarget
 
     void Start()
     {
-       
-            fsm.InitializeFirstState(FlyState);
-        
+        fsm.InitializeFirstState(FlyState);
+        this.transform.position = new Vector3(transform.position.x, transform.position.y, 0);
+
     }
 
     void Update()
     {
-        this.transform.position = new Vector3(transform.position.x, transform.position.y, 0);
+        
         fsm.CurrentState.LogicUpdate();
     }
 

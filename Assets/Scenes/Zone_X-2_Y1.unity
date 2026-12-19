@@ -273,6 +273,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1398075164}
     m_Modifications:
+    - target: {fileID: 776140658129179690, guid: 953425b4e10f8d44983f930cf124260a, type: 3}
+      propertyPath: m_Size.y
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 776140658129179690, guid: 953425b4e10f8d44983f930cf124260a, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 3775520804668750397, guid: 953425b4e10f8d44983f930cf124260a, type: 3}
       propertyPath: m_Name
       value: ground (9)
@@ -1218,7 +1226,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3234868671268364233, guid: 99c8aa6aa7a54024f8c75d7e80642208, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 34.1
+      value: 34.05
       objectReference: {fileID: 0}
     - target: {fileID: 3234868671268364233, guid: 99c8aa6aa7a54024f8c75d7e80642208, type: 3}
       propertyPath: m_LocalPosition.y

@@ -252,7 +252,6 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("InGame", LoadSceneMode.Single);
-        SceneManager.LoadSceneAsync("StartingZone", LoadSceneMode.Additive);
     }
 
     public void ReturnToSpawn()
@@ -296,6 +295,18 @@ public class GameManager : MonoBehaviour
     }
     private IEnumerator Start()
     {
+        if (!SceneManager.GetSceneByName("StartingZone").isLoaded)
+        {
+            player.PausePlayer();
+            player.Movement.RB.simulated = false;
+
+            yield return SceneManager.LoadSceneAsync(
+                "StartingZone", LoadSceneMode.Additive);
+
+            player.Movement.RB.simulated = true;
+            player.ResumePlayer();
+        }
+
         yield return new WaitForSeconds(0.6f);
         NPC.Interact();
     }

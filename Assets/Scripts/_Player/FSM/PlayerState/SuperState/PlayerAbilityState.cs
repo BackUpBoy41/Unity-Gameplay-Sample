@@ -17,20 +17,21 @@ public class PlayerAbilityState : PlayerState
         base.EnterState();
         isAbilityFired = false;
     }
-
     public override void LogicUpdate()
     {
         base.LogicUpdate();
 
-        if(isAbilityFired && player.Radar.OnGround)
-        {
-            FSM.ChangeState(player.FSM.IdleState);
-        }
-        else if(isAbilityFired && !player.Radar.OnGround)
-        {
-            FSM.ChangeState(player.FSM.InAirState);
-        }
+        if (!isAbilityFired)
+            return;
 
+        if (FSM.currentState == FSM.JumpState || !player.Radar.OnGround)
+        {
+            FSM.ChangeState(FSM.InAirState);
+        }
+        else
+        {
+            FSM.ChangeState(FSM.IdleState);
+        }
     }
 
     public override void PhysicsUpdate()
